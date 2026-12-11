@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TMS Fenjaya Logistik Indonesia Karawang — v2 Sempurna</title>
+<!-- Font sistem lokal agar 100% offline, tanpa link eksternal -->
+<style>
+:root{--bg:#eef2f7;--surface:#fff;--ink:#14212b;--mute:#5d6b76;--line:#d9e0e5;--brand:#14499E;--brand2:#0d3575;--accent:#D61F26;--brand-ink:#fff;--s1:#8a5a00;--s1b:#fdf0d5;--s2:#14499E;--s2b:#dce9ff;--s3:#6b3fa0;--s3b:#eee3fb;--s4:#a3361d;--s4b:#fde4de;--s5:#1f6b3a;--s5b:#dff3e5;--danger:#D61F26}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161c;--surface:#16212a;--ink:#e6edf1;--mute:#9aa9b4;--line:#2a3945;--brand:#4f8ff7;--brand2:#2f6be0;--accent:#ff5a5a;--brand-ink:#08222a;--s1:#f2c26b;--s1b:#3a2d10;--s2:#78c0ee;--s2b:#10303f;--s3:#c4a3ec;--s3b:#2a1d3d;--s4:#f19a86;--s4b:#3d1b14;--s5:#7fd69b;--s5b:#143323;--danger:#f19a86}}
+:root[data-theme="dark"]{--bg:#0e161c;--surface:#16212a;--ink:#e6edf1;--mute:#9aa9b4;--line:#2a3945;--brand:#4f8ff7;--brand2:#2f6be0;--accent:#ff5a5a;--brand-ink:#08222a;--s1:#f2c26b;--s1b:#3a2d10;--s2:#78c0ee;--s2b:#10303f;--s3:#c4a3ec;--s3b:#2a1d3d;--s4:#f19a86;--s4b:#3d1b14;--s5:#7fd69b;--s5b:#143323;--danger:#f19a86}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+header{background:var(--brand);color:var(--brand-ink);padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{margin:0;font:700 22px/1.1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.2px}
+header small{display:block;opacity:.8;font-size:13px}
+nav{display:flex;flex-direction:column;gap:2px;padding:12px 8px;background:var(--surface);border-right:1px solid var(--line);width:220px;flex:none}
+nav button{border:0;background:none;color:var(--mute);padding:11px 14px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;border-left:3px solid transparent;border-radius:6px;text-align:left}
+nav button[aria-selected="true"]{color:var(--ink);background:color-mix(in srgb,var(--brand) 12%,transparent);border-left-color:var(--brand)}
+.shell{display:flex;min-height:calc(100vh - 64px)}main{flex:1;min-width:0;padding:16px 20px 40px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:7px 12px;font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.btn.pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.btn.sm{padding:4px 9px;font-size:13px}
+.btn.del{color:var(--danger)}
+header .btn{background:transparent;color:var(--brand-ink);border-color:currentColor}
+header .btn.pri{background:var(--brand-ink);color:var(--brand)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar input[type=search]{flex:1 1 220px;max-width:340px}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 10px;width:100%}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:120px}
+.stat b{font:700 26px/1 "Barlow Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:block}
+.stat span{color:var(--mute);font-size:13px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(230px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px;align-items:start}
+.lane{background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:8px;padding:8px;min-height:120px}
+.lane h2{margin:2px 4px 8px;font:700 16px "Barlow Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:space-between}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:9px 10px;margin-bottom:8px}
+.card .top{display:flex;justify-content:space-between;gap:6px;font-weight:700}
+.card .m{color:var(--mute);font-size:13px;margin:2px 0}
+.card .act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.empty{color:var(--mute);font-size:13px;padding:6px 4px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:13px}
+.wrap{overflow-x:auto}.sec{margin:18px 0 8px;font:700 20px "Barlow Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.otabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:10px;overflow-x:auto}.ot{border:0;background:none;padding:9px 14px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}.ot[aria-selected="true"]{color:var(--s4);border-bottom-color:var(--s4)}.otabs.sub .ot{font-size:14px;padding:6px 12px}.info{background:var(--s2b);border:1px solid var(--s2);border-radius:6px;padding:9px 12px;margin-bottom:12px;font-size:14px}.filt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}.sm2{color:var(--mute);font-size:12px}#dOrd{width:min(780px,96vw);max-height:92vh;overflow:auto}.sec2{font-weight:700;margin:8px 0 4px}.mini th,.mini td{padding:5px 6px}.mini input,.mini select{min-width:130px}.qty{display:flex;gap:4px;align-items:center}.qty input{width:60px;min-width:0;text-align:center}.chips{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0}.chips label{display:flex;align-items:center;margin:0;color:var(--ink);font-weight:400;font-size:14px}.chips input{width:auto;margin:0 6px 0 0}.chips .t{width:100%;font-size:13px;color:var(--mute);font-weight:600}nav button.subm{padding-left:30px;font-size:14px;font-weight:500}.grp{padding:11px 14px 4px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}.wide th,.wide td{white-space:nowrap;font-size:13px}.wide select{width:auto}.tag.warn{background:var(--s1b);color:var(--s1)}.tag.bad{background:var(--s4b);color:var(--s4)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.panel h2{margin:0 0 10px;font:700 17px "Barlow Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.br{position:relative;display:flex;justify-content:space-between;gap:8px;padding:5px 8px;margin-bottom:4px;font-size:14px}.br i{position:absolute;left:0;top:0;bottom:0;background:var(--s2b);border-radius:4px;z-index:0}.br span,.br b{position:relative;z-index:1}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;background:var(--s5b);color:var(--s5)}
+.tag.busy{background:var(--s2b);color:var(--s2)}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:min(440px,94vw);padding:18px}
+#dRes{width:min(580px,96vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 12px;font:700 20px "Barlow Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+label{display:block;margin-bottom:10px;font-size:13px;color:var(--mute);font-weight:600}
+label input,label select{margin-top:3px;font-weight:400}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.err{color:var(--danger);font-size:13px;min-height:18px}
+
+/* === Penyempurnaan Fenjaya === */
+header{background:linear-gradient(90deg,var(--brand) 0%,var(--brand2) 68%,#0a2a5e 100%);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.logo{display:flex;gap:12px;align-items:center}
+.logo-badge{width:44px;height:44px;flex:none;border-radius:10px;background:#fff;color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:.5px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.logo-badge span{color:var(--accent)}
+header h1 small{font-size:13px;font-weight:500;opacity:.9;letter-spacing:.2px}
+.hdr-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hdr-actions .btn{font-size:13px;padding:6px 10px}
+header .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+nav button small{display:block;font-size:11px;font-weight:500;opacity:.75;margin-top:1px}
+nav button[aria-selected="true"]{background:color-mix(in srgb,var(--brand) 12%,transparent);border-left-color:var(--accent)}
+.stat{border-top:3px solid var(--brand)}.stat.accent{border-top-color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14212b;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+.toast.show{display:block}
+.badge-live{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.kpi-note{font-size:12px;color:var(--mute);margin:-8px 0 14px}
+footer{padding:14px 20px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media print{header,.shell nav,.bar button,.btn,footer{display:none!important}main{padding:0}.shell{display:block}.wrap{overflow:visible}}
+@media (max-width:700px){.logo-badge{width:38px;height:38px;font-size:16px}header{padding:12px}.hdr-actions{width:100%}}
+
+
+.page-title{margin:0 0 12px}.page-title h2{margin:0;font-size:26px;line-height:1.1;font-weight:800}.page-title h2 span{font-size:14px;font-weight:600;color:var(--mute);margin-left:6px}.page-title p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.status-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.status-card{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);border-top:3px solid var(--brand)}
+.status-card b{font-size:24px;line-height:1;display:block}.status-card span{font-size:12.5px;color:var(--mute);display:block;margin-top:2px}.status-card small{font-size:11px;color:var(--mute)}
+.status-card.active{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent);box-shadow:0 0 0 1px var(--brand)}
+.status-card.c-orange{border-top-color:#e67e00}.status-card.c-purple{border-top-color:#6b3fa0}.status-card.c-green{border-top-color:#1f6b3a}
+@media (max-width:900px){.status-grid{grid-template-columns:repeat(3,1fr)}}@media (max-width:520px){.status-grid{grid-template-columns:repeat(2,1fr)}}
+.gf-map-wrap{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.gf-map{position:relative;height:260px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#e8eef4;margin:8px 0}
+.gf-map iframe{width:100%;height:100%;border:0;display:block}
+.gf-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:28px;pointer-events:none;z-index:2}
+.gf-circle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid var(--accent);background:rgba(214,31,38,.12);border-radius:50%;pointer-events:none;z-index:1}
+.gf-map-info{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.gf-badge{font-size:11px;font-weight:700;background:#e6f0ff;color:var(--brand);padding:2px 8px;border-radius:999px}
+.gf-addr{font-size:12.5px;color:var(--mute);line-height:1.4;word-break:break-word}.gf-offline{font-size:12px;color:var(--mute);padding:6px 0}
+.foto-thumb{width:72px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#eef2f7;cursor:pointer;display:block}
+.foto-empty{width:72px;height:52px;border-radius:6px;border:1px dashed var(--line);display:grid;place-items:center;font-size:22px;color:var(--mute);background:#f7f9fb}
+.foto-preview{max-width:100%;max-height:60vh;border-radius:8px;display:block;margin:0 auto}
+.truck-form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.truck-form label{margin-bottom:10px}.truck-form .full{grid-column:1/-1}
+.truck-form .foto-box{display:flex;gap:10px;align-items:center}.truck-form .foto-box img{width:110px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#eef2f7}
+@media (max-width:520px){.truck-form{grid-template-columns:1fr}}
+select.rs{width:100%;min-width:140px}
+.no-dep{font-size:12.5px;color:var(--mute);font-style:italic}
+.time-legend{font-size:12.5px;color:var(--mute);line-height:1.5}
+.time-legend b{color:var(--ink)}
+
+
+/* FIX tampilan Manajemen Perjalanan: Kembali tidak numpuk ke Status */
+.wrap.wide table td{vertical-align:top}
+.wrap.wide table td:nth-child(2){min-width:220px;max-width:300px;word-break:break-word}
+.wrap.wide table .tag{white-space:nowrap;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.trip-cell{line-height:1.35}
+.trip-cell .kembali-line{margin-top:4px;color:var(--mute);font-size:12.5px;word-break:break-word}
+.trip-cell .kembali-line b{color:var(--ink);font-weight:600}
+select.fStation{width:100%;min-width:150px}
+select.vp{width:100%;min-width:120px}
+
+@media (max-width:700px){main{padding:12px}.shell{flex-direction:column}nav{width:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav button{white-space:nowrap}.board{grid-template-columns:repeat(3,80%)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="logo-badge">F<span>J</span></div><div><h1>Fenjaya Logistik Indonesia Karawang <span class="badge-live">TMS</span></h1><small>Sistem Manajemen Transportasi &nbsp;|&nbsp; 运输管理系统 &nbsp;|&nbsp; 印尼丰佳物流</small></div></div>
+  <div class="hdr-actions"><button class="btn pri" id="addShip" type="button">+ Tambah pengiriman</button></div>
+</header>
+<div class="toast" id="toast" role="status"></div>
+<div class="shell"><nav role="tablist"><button role="tab" data-tab="orders" aria-selected="true">Manajemen Pesanan<small>订单管理</small></button><button role="tab" class="subm" data-tab="cust" aria-selected="false">Informasi Customer<small>客户信息</small></button><button role="tab" class="subm" data-tab="dest" aria-selected="false">Tujuan Bongkar<small>卸货地点</small></button><span class="grp">Manajemen Pengiriman / 发货管理</span><button role="tab" class="subm" data-tab="board" aria-selected="false">Manajemen Perjalanan<small>行程管理</small></button><button role="tab" class="subm" data-tab="perintah" aria-selected="false">Perintah Pengiriman<small>发货指令</small></button><button role="tab" class="subm" data-tab="tugas" aria-selected="false">Tugas Pengemudi<small>司机任务</small></button><button role="tab" data-tab="dash" aria-selected="false">Manajemen Terpadu<small>综合管理</small></button><button role="tab" class="subm" data-tab="armada" aria-selected="false">Manajemen Armada<small>车队管理</small></button><button role="tab" class="subm" data-tab="pengemudi" aria-selected="false">Manajemen Pengemudi<small>司机管理</small></button></nav>
+<main id="main"></main></div>
+
+<dialog id="dShip"><form method="dialog" id="fShip"><h3>Assign / Handover — Pilih Armada &amp; Pengemudi</h3>
+<div class="info" id="shipOrderInfo"></div>
+<input type="hidden" name="origin"><input type="hidden" name="dest"><input type="hidden" name="ret"><input type="hidden" name="cust"><input type="hidden" name="cargo">
+<label>No. DO / referensi<input name="ref" required></label>
+<label>Tarif / pendapatan (Rp)<input name="tarif" type="number" min="0" inputmode="numeric"></label>
+<label>Biaya: uang jalan, BBM, tol (Rp)<input name="biaya" type="number" min="0" inputmode="numeric"></label>
+<label>Armada<select name="truck" required></select></label>
+<label>Sopir<select name="driver" required></select></label>
+<div class="err" id="eShip"></div>
+<div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn pri" type="submit">Simpan pengiriman</button></div></form></dialog>
+
+<dialog id="dOrd"><form method="dialog" id="fOrd"><h3>Pesanan baru</h3>
+<label>Pelanggan<select name="cust" required></select></label>
+<label>Muatan<input name="cargo"></label>
+<div class="sec2">Schedule route</div><div class="wrap"><table class="mini"><thead><tr><th>Station / Pilih Tujuan<br><span class="sm2">Baris 1 = Origin • Rute 2 dst pilih Nama Customer / Tujuan Bongkar — tidak perlu ketik • Semua baris pilihan sama</span></th><th>Schedule time of arrive</th><th>Schedule time of departure</th><th></th></tr></thead><tbody id="rtRows"></tbody></table></div><button type="button" class="btn sm" id="rtAdd">Tambah station</button><div class="sm2" style="margin-top:4px">Rute 1 = Origin — dropdown-nya sama seperti baris lain (pilih Gudang Karawang / Tujuan Bongkar / Nama Customer). <b>Semua Station, Pelanggan, Jenis Kendaraan, dan Plat = PILIHAN (dropdown), tidak ada ketik manual untuk tujuan.</b> Kalau tujuan belum ada, tambahkan dulu di Informasi Customer / Tujuan Bongkar, lalu pilih di sini.<br><b>1 perjalanan = Origin - Tujuan - Origin. Origin yang terakhir TANPA jadwal Departure</b> — kolom Departure-nya tampil <b>“— Tanpa Departure • Origin / Selesai”</b>.<br><b>Kalau tambah station baru, Schedule Departure-nya MUNCUL lagi</b> di station yang tadinya terakhir. Kembali ke sudah otomatis = station terakhir, jadi tidak ada lagi kolom Kembali ke. Nama Trip selalu jadi <b>Origin &gt; Tujuan 1 &gt; Origin</b>.<br><b>STD</b> = jadwal berangkat, <b>STA</b> = jadwal tiba, <b>ATD</b> = aktual berangkat, <b>ATA</b> = aktual tiba di tujuan Bongkar.</div><datalist id="dl"></datalist>
+<div class="sec2">Vehicle &amp; quantity</div><div class="wrap"><table class="mini"><thead><tr><th>Jenis kendaraan</th><th>Kuantitas</th><th>Plat nomor kendaraan</th><th></th></tr></thead><tbody id="vhRows"></tbody></table></div><button type="button" class="btn sm" id="vhAdd">Tambah kendaraan</button>
+
+<div class="chips"><span class="t">Cost type</span><label><input type="radio" name="cost" value="In House" checked>In House</label><label><input type="radio" name="cost" value="By Day">By Day</label><label><input type="radio" name="cost" value="By Month">By Month</label><label><input type="radio" name="cost" value="FTL">FTL</label><label><input type="radio" name="cost" value="LTL">LTL</label></div>
+<div class="chips"><span class="t">Trip type</span><label><input type="radio" name="trip" checked>By Land</label></div>
+<div class="chips"><span class="t">Trip tag</span><label><input type="checkbox" name="cot">COT/MDT</label></div>
+<label>Vendor<input name="vendor" disabled placeholder="Aktif jika cost type bukan In House"></label>
+<div class="err" id="eOrd"></div>
+<div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn pri" type="submit">Simpan pesanan</button></div></form></dialog>
+
+<dialog id="dRes"><form method="dialog" id="fRes"><h3 id="tRes"></h3>
+<label id="lA">Nama<input name="a" required></label>
+<label id="lB">Keterangan<input name="b"></label>
+<label id="lC">Berlaku sampai<input type="date" name="c"></label>
+<div id="gfBox" hidden><div class="sec2">Geofence (lingkaran)</div><label>Latitude<input name="g1" inputmode="decimal" placeholder="Tempel koordinat atau tautan Google Maps"></label><label>Longitude<input name="g2" inputmode="decimal" placeholder="107.3000"></label><label>Radius (meter)<input name="g3" type="number" min="10" value="200"></label><a class="btn sm" id="gfMap" href="https://www.google.com/maps" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Buka Google Maps</a> <button type="button" class="btn sm" id="gfLoc">Pakai lokasi saya</button> <span class="sm2" id="gfMsg"></span><div class="sm2" style="margin-top:6px">Di Google Maps: klik kanan pada titik, salin koordinatnya, lalu tempel di kolom Latitude. Tautan Google Maps juga bisa ditempel di sana.</div>
+<div class="gf-map-wrap"><div class="sec2">Peta Lokasi <span style="font-weight:400;color:var(--mute);font-size:12px">/ 地图位置 — Live Preview</span></div>
+<div class="gf-map-info"><span class="gf-badge" id="gfMapBadge">📍 Menunggu koordinat</span><button type="button" class="btn sm" id="gfRefresh">↻ Perbarui Peta</button></div>
+<div class="gf-map"><iframe id="gfMapFrame" title="Peta lokasi geofence" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="gf-circle" id="gfCircle"></div><div class="gf-pin">📍</div></div>
+<div class="gf-addr" id="gfMapAddr">Isi Latitude / Longitude atau Alamat, peta akan otomatis menyesuaikan area.</div>
+<div class="gf-offline">Peta butuh internet. Kalau offline, koordinat tetap tersimpan dan bisa dicek lagi nanti di Google Maps.</div>
+</div><div class="err" id="eRes"></div></div>
+<div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn pri" type="submit">Simpan</button></div></form></dialog>
+
+
+<dialog id="dTruck"><form method="dialog" id="fTruck"><h3 id="tTruck">Armada baru</h3>
+<div class="truck-form">
+<label class="full">Plat nomor *<input name="plat" required placeholder="Contoh: B 9123 FJA" style="text-transform:uppercase"></label>
+<label>Jenis mobil *<input name="type" list="dlJenis" required placeholder="Wingbox / Trailer / Engkel"></label>
+<label>Merek mobil<input name="brand" list="dlMerek" placeholder="Hino / Isuzu / Mitsubishi Fuso"></label>
+<label>Rasio BBM<input name="bbm" placeholder="Contoh: 1:8  atau  8 km/L"></label>
+<label>Masa STNK<input name="stnk" type="date"></label>
+<label>Masa KIR<input name="kir" type="date"></label>
+<label class="full">Foto unit<input type="file" id="truckPhotoInput" accept="image/*"></label>
+<div class="full foto-box"><img id="truckPhotoPreview" alt="Foto unit" style="display:none"><div><button type="button" class="btn sm" id="truckPhotoClear">Hapus foto</button><div class="sm2" style="margin-top:4px">Foto disimpan di browser ini. Otomatis dikecilkan.</div></div></div>
+</div>
+<datalist id="dlJenis"><option value="Wingbox"><option value="Trailer 40 ft"><option value="Trailer 20 ft"><option value="Engkel"><option value="CDD"><option value="CDE"><option value="Tronton"><option value="Fuso"></datalist>
+<datalist id="dlMerek"><option value="Hino"><option value="Isuzu"><option value="Mitsubishi Fuso"><option value="UD Trucks"><option value="Mercedes-Benz"><option value="Scania"><option value="Daihatsu"></datalist>
+<div class="err" id="eTruck"></div>
+<div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn pri" type="submit">Simpan armada</button></div></form></dialog>
+<dialog id="dDriver"><form method="dialog" id="fDriver"><h3 id="tDriver">Pengemudi baru</h3>
+<div class="truck-form">
+<label class="full">Nama pengemudi *<input name="name" required placeholder="Nama lengkap sopir"></label>
+<label>Telepon / WA<input name="phone" placeholder="08xxxxxxxxxx"></label>
+<label>No. SIM<input name="simno" placeholder="Nomor SIM"></label>
+<label>SIM berlaku sampai<input name="exp" type="date"></label>
+<label class="full">Alamat<input name="addr" placeholder="Alamat domisili"></label>
+<label class="full">Foto pengemudi<input type="file" id="driverPhotoInput" accept="image/*"></label>
+<div class="full foto-box"><img id="driverPhotoPreview" alt="Foto pengemudi" style="display:none"><div><button type="button" class="btn sm" id="driverPhotoClear">Hapus foto</button><div class="sm2" style="margin-top:4px">Foto disimpan di browser ini, otomatis dikecilkan.</div></div></div>
+</div>
+<div class="err" id="eDriver"></div>
+<div class="row"><button class="btn" type="button" data-close>Batal</button><button class="btn pri" type="submit">Simpan pengemudi</button></div></form></dialog>
+<dialog id="dPhoto"><form method="dialog"><h3 id="tPhoto">Foto</h3><img id="photoBig" class="foto-preview" alt="Foto"><div class="row"><button class="btn pri" type="button" data-close>Tutup</button></div></form></dialog>
+
+<footer><span><b style="color:var(--brand)">Fenjaya Logistik Indonesia</b> — Karawang &nbsp;|&nbsp; Data tersimpan otomatis di browser ini (localStorage). Backup rutin sebelum ganti HP / clear cache.</span><span id="footDate"></span></footer>
+<script>
+const STATUS=[
+ {k:"muat",n:"Proses Muat",c:"var(--s1)",next:"Ke Tiba di tujuan Bongkar"},
+ {k:"bongkar",n:"Tiba di tujuan Bongkar",c:"var(--s3)",next:"Ke Menunggu Muat"},
+ {k:"gudang",n:"Menunggu Muat",c:"var(--s5)",next:null}];
+// STD = Scheduled Time of Departure (jadwal berangkat dari Origin) = o.std
+// STA = Scheduled Time of Arrival (jadwal tiba di tujuan Bongkar) = o.sta
+// ATD = Actual Time of Departure (aktual berangkat) = ship.t.dep atau waktu Assign
+// ATA = Actual Time of Arrival (aktual tiba di tujuan Bongkar) = ship.t.arr atau waktu status jadi Tiba di tujuan Bongkar
+const KEY="tms-fenjaya-v2";const dayOff=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+const now=()=>new Date().toISOString();
+const fmt=t=>new Date(t).toLocaleString("id-ID",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+function seed(){const t=now();return{
+ trucks:[{id:"t1",plat:"B 9123 FJA",type:"Wingbox",brand:"Hino",bbm:"1:8",stnk:dayOff(200),kir:dayOff(180),exp:dayOff(200),photo:""},{id:"t2",plat:"B 9456 FJA",type:"Trailer 40 ft",brand:"Isuzu",bbm:"1:6",stnk:dayOff(12),kir:dayOff(30),exp:dayOff(12),photo:""},{id:"t3",plat:"B 9788 FJA",type:"Engkel",brand:"Mitsubishi Fuso",bbm:"1:9",stnk:dayOff(-5),kir:dayOff(-2),exp:dayOff(-5),photo:""}],
+ drivers:[{id:"d1",name:"Sopir contoh 1",phone:"0812-0000-0001",simno:"",exp:dayOff(300),addr:"",photo:""},{id:"d2",name:"Sopir contoh 2",phone:"0812-0000-0002",simno:"",exp:dayOff(20),addr:"",photo:""},{id:"d3",name:"Sopir contoh 3",phone:"",simno:"",exp:"",addr:"",photo:""}],
+ ships:[{id:"s1",ref:"DO-0001",origin:"Gudang Karawang",dest:"Cikarang",ret:"Gudang Karawang",cargo:"Kertas gulungan",cust:"PT Contoh A",tarif:2500000,biaya:900000,truck:"t1",driver:"d1",status:"bongkar",log:[{s:"muat",t}]},
+        {id:"s2",ref:"DO-0002",origin:"Gudang Karawang",dest:"Bekasi",ret:"Gudang Karawang",cargo:"Kertas lembaran",cust:"PT Contoh B",tarif:3200000,biaya:1250000,truck:"t2",driver:"d2",status:"muat",log:[{s:"muat",t}]}]}}
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){db=null}
+if(!db||!db.ships)db=seed();
+if(!db.custs)db.custs=[{id:"c1",name:"PT Contoh A",contact:"",addr:""},{id:"c2",name:"PT Contoh B",contact:"",addr:""},{id:"c3",name:"PT Contoh C",contact:"",addr:""},{id:"c4",name:"PT Contoh D",contact:"",addr:""}];
+if(!db.dests)db.dests=["Cikarang","Bekasi","Tangerang","Bogor"].map((n,i)=>({id:"b"+i,name:n,contact:"",addr:""}));
+if(!db.orders)db.orders=[{id:"o1",no:"PS-0001",cust:"PT Contoh C",cargo:"Kertas gulungan",origin:"Gudang Karawang",dest:"Tangerang",ret:"Gudang Karawang",veh:"Trailer 40 ft",std:dayOff(0)+"T08:00",sta:dayOff(0)+"T14:00",status:"baru"},{id:"o2",no:"PS-0002",cust:"PT Contoh D",cargo:"Kertas lembaran",origin:"Gudang Karawang",dest:"Bogor",ret:"Gudang Karawang",veh:"Wingbox",std:dayOff(1)+"T07:00",sta:dayOff(1)+"T12:00",status:"baru"}];
+db.trucks.forEach(tr=>{if(!tr.stnk)tr.stnk=tr.exp||"";if(!tr.kir)tr.kir=tr.exp||"";if(!tr.brand)tr.brand="-";if(!tr.bbm)tr.bbm="-";if(!tr.photo)tr.photo="";if(!tr.type)tr.type="-"});
+db.drivers.forEach(d=>{if(!d.simno)d.simno="";if(!d.addr)d.addr="";if(!d.photo)d.photo="";if(!d.phone)d.phone=""});
+db.ships.forEach(s=>{const m={jalan:"bongkar",validasi:"bongkar",selesai:"gudang"};s.status=m[s.status]||s.status;s.origin=s.origin||"-";s.ret=s.ret||s.origin;s.log.forEach(l=>l.s=m[l.s]||l.s)});
+let tab="orders",q="";const open=new Set(),editing=new Set();let curOrder=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+const truck=id=>db.trucks.find(x=>x.id===id),driver=id=>db.drivers.find(x=>x.id===id);
+const active=()=>db.ships.filter(s=>s.status!=="gudang");
+const busy=(kind,id)=>active().some(s=>s[kind]===id);
+
+
+// === Fitur baru: toast, export Excel, backup/restore, rekap WA, tema tersimpan ===
+function toast(msg){const t=document.getElementById("toast");if(!t)return;t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function dlFile(name,content,type){const b=new Blob([content],{type:type||"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function todayID(){return new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})}
+function exportExcel(){
+  const head=["Tanggal","Nomor Pesanan","No. DO","Customer","Asal","Tujuan","Kembali","Muatan","Kendaraan","Plat","Sopir","Status","Tarif (Rp)","Biaya (Rp)","Margin (Rp)"];
+  const rows=db.orders.map(o=>{const s=db.ships.find(x=>x.ref===o.shipRef)||{};const tk=truck(s.truck)||{};const dr=driver(s.driver)||{};return [todayID(),o.no||"",o.shipRef||"",o.cust||"",o.origin||"",o.dest||"",o.ret||"",o.cargo||"",tk.type||o.veh||"",tk.plat||"",dr.name||"",oStatus(o),s.tarif||0,s.biaya||0,(+s.tarif||0)-(+s.biaya||0)]});
+  const rows2=db.ships.filter(s=>!db.orders.some(o=>o.shipRef===s.ref)).map(s=>{const tk=truck(s.truck)||{};const dr=driver(s.driver)||{};return [todayID(),"",s.ref||"",s.cust||"",s.origin||"",s.dest||"",s.ret||"",s.cargo||"",tk.type||"",tk.plat||"",dr.name||"",STATUS.find(x=>x.k===s.status)?.n||s.status,s.tarif||0,s.biaya||0,(+s.tarif||0)-(+s.biaya||0)]});
+  const all=[head,...rows,...rows2].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  dlFile("TMS_Fenjaya_Karawang_"+new Date().toISOString().slice(0,10)+".csv","\uFEFF"+all,"text/csv;charset=utf-8");toast("Excel berhasil diunduh");
+}
+function copyWA(){
+  const t=todayID();
+  const lines=["*FENJAYA LOGISTIK - REKAP HARIAN*","丰佳物流 - 每日汇报","Tanggal / 日期: "+t,"","*Armada Jalan / 在途车辆:*"];
+  const act=db.ships.filter(s=>s.status!=="gudang");
+  if(!act.length)lines.push("- Tidak ada pengiriman hari ini / 今天无发货");
+  act.forEach((s,i)=>{const tk=truck(s.truck);const dr=driver(s.driver);const st=STATUS.find(x=>x.k===s.status)?.n||s.status;lines.push((i+1)+". "+(tk?.plat||"-")+" | "+(s.origin||"-")+" → "+(s.dest||"-")+" | Sopir: "+(dr?.name||"-")+" | Status: "+st)});
+  lines.push("","Total jalan: "+act.length+" armada / 共 "+act.length+" 辆","Total pesanan menunggu: "+db.orders.filter(o=>o.status==="baru").length);
+  const txt=lines.join("\n");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast("Rekap WA tersalin. Tempel di WhatsApp."),()=>toast("Gagal menyalin. Coba lagi."))}else{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Rekap WA tersalin.")}
+}
+/* Tema dikunci terang */
+const _fd=document.getElementById("footDate");if(_fd)_fd.textContent="Hari ini: "+todayID()+" • Karawang";
+
+function render(){
+ const _fd2=document.getElementById("footDate");if(_fd2)_fd2.textContent="Hari ini: "+todayID()+" • Karawang";
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+ const ab=document.getElementById("addShip");ab.style.display=tab==="board"||tab==="orders"?"":"none";ab.textContent=tab==="orders"?"Tambah pesanan":"Tambah pengiriman";
+ const m=document.getElementById("main");
+ m.innerHTML=tab==="orders"?orders():tab==="perintah"?perintah():tab==="tugas"?tugas():tab==="cust"?infoView("cust"):tab==="dest"?infoView("dest"):tab==="board"?board():tab==="armada"?fleet():tab==="pengemudi"?drivers():dash();
+}
+function boardLegacy(){
+ const f=q.trim().toLowerCase();
+ const list=db.ships.filter(s=>!f||[s.ref,s.origin,s.dest,s.ret,s.cargo,truck(s.truck)?.plat,driver(s.driver)?.name].join(" ").toLowerCase().includes(f));
+ const stats=STATUS.map(st=>`<div class="stat"><b>${db.ships.filter(s=>s.status===st.k).length}</b><span>${st.n}</span></div>`).join("")
+  +`<div class="stat"><b>${db.trucks.filter(t=>!busy("truck",t.id)).length}/${db.trucks.length}</b><span>Armada tersedia</span></div>`;
+ const lanes=STATUS.map(st=>{
+  const items=list.filter(s=>s.status===st.k);
+  return `<section class="lane" style="--c:${st.c}"><h2>${st.n}<span>${items.length}</span></h2>${items.map(s=>{
+   const last=s.log[s.log.length-1];
+   return `<div class="card" style="--c:${st.c}"><div class="top"><span>${esc(s.ref)}</span><span>${esc(truck(s.truck)?.plat||"-")}</span></div>
+   <div class="m">Asal: ${esc(s.origin||"-")}</div><div class="m">Nama Trip: ${esc(shipTripName(s))}${s.cargo?" · "+esc(s.cargo):""}</div><div class="m">Kembali ke: ${esc(s.ret||s.origin||"-")} <span class="sm2">(otomatis)</span></div>
+   <div class="m">Pelanggan: ${esc(s.cust||"-")}</div><div class="m">Sopir: ${esc(driver(s.driver)?.name||"-")}</div><div class="m">Margin: ${rp((+s.tarif||0)-(+s.biaya||0))}</div>
+   <div class="m">Update: ${fmt(last.t)}</div>${open.has(s.id)?'<div class="m">'+s.log.map(l=>fmt(l.t)+" · "+STATUS.find(x=>x.k===l.s).n+(l.n?" · "+esc(l.n):"")).join("<br>")+"</div>":""}
+   <div class="act"><button class="btn sm" data-log="${s.id}">Riwayat</button>${st.next?`<button class="btn pri sm" data-adv="${s.id}">${st.next}</button>`:""}<button class="btn sm del" data-delship="${s.id}">Hapus</button></div></div>`}).join("")||'<div class="empty">Belum ada pengiriman.</div>'}</section>`}).join("");
+ return `<div class="stats">${stats}</div><div class="bar"><input type="search" id="q" placeholder="Cari DO, tujuan, plat, atau sopir" value="${esc(q)}" aria-label="Cari pengiriman"></div><div class="board">${lanes}</div>`;
+}
+function fleet(){
+ const qf=(window._fleetQ||"").trim().toLowerCase();
+ const list=db.trucks.filter(tr=>!qf||[tr.plat,tr.type,tr.brand,tr.bbm].join(" ").toLowerCase().includes(qf));
+ return `<div class="page-title"><h2>Manajemen Terpadu — Manajemen Armada <span>综合管理 - 车队管理</span></h2><p>Sub-menu dari Manajemen Terpadu • Plat • Jenis • Merek • Rasio BBM • Masa STNK • Masa KIR • Foto Unit • Status</p></div>
+ <div class="bar"><button class="btn pri" data-new="truck">+ Tambah Armada</button><input type="search" id="fleetQ" value="${esc(window._fleetQ||"")}" placeholder="Cari plat, jenis, merek..." style="max-width:280px"><span class="sm2">Total: ${db.trucks.length} unit • Tersedia: ${db.trucks.filter(tr=>!busy("truck",tr.id)).length} • Bertugas: ${db.trucks.filter(tr=>busy("truck",tr.id)).length}</span></div>
+ <div class="wrap wide"><table><thead><tr><th>Foto Unit</th><th>Plat</th><th>Jenis Mobil</th><th>Merek Mobil</th><th>Rasio BBM</th><th>Masa STNK</th><th>Masa KIR</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>${
+ list.map(tr=>`<tr><td>${tr.photo?`<img class="foto-thumb" src="${tr.photo}" alt="Foto ${esc(tr.plat)}" data-photo="${tr.photo}" data-photoname="${esc(tr.plat)}">`:`<div class="foto-empty">🚛</div>`}</td><td><b>${esc(tr.plat)}</b></td><td>${esc(tr.type||"-")}</td><td>${esc(tr.brand||"-")}</td><td>${esc(tr.bbm||"-")}</td><td>${exp(tr.stnk)}</td><td>${exp(tr.kir)}</td><td><span class="tag ${busy("truck",tr.id)?"busy":""}">${busy("truck",tr.id)?"Bertugas":"Tersedia"}</span></td><td><button class="btn sm" data-edit="truck:${tr.id}">Ubah</button> <button class="btn sm del" data-del="truck:${tr.id}">Hapus</button></td></tr>`).join("")||'<tr><td colspan="9" class="empty">Belum ada armada. Klik + Tambah Armada.</td></tr>'}</tbody></table></div>`;
+}
+function drivers(){
+ const qd=(window._driverQ||"").trim().toLowerCase();
+ const list=db.drivers.filter(d=>!qd||[d.name,d.phone,d.simno].join(" ").toLowerCase().includes(qd));
+ const tripCount=id=>db.ships.filter(s=>s.driver===id).length;
+ return `<div class="page-title"><h2>Manajemen Terpadu — Manajemen Pengemudi <span>综合管理 - 司机管理</span></h2><p>Sub-menu dari Manajemen Terpadu • Nama • Telepon • No. SIM • Masa SIM • Foto • Status • Total Trip</p></div>
+ <div class="bar"><button class="btn pri" data-new="driver">+ Tambah Pengemudi</button><input type="search" id="driverQ" value="${esc(window._driverQ||"")}" placeholder="Cari nama, telepon, No. SIM..." style="max-width:280px"><span class="sm2">Total: ${db.drivers.length} sopir • Bertugas: ${db.drivers.filter(d=>busy("driver",d.id)).length}</span></div>
+ <div class="wrap wide"><table><thead><tr><th>Foto</th><th>Nama</th><th>Telepon</th><th>No. SIM</th><th>SIM Berlaku</th><th>Status</th><th>Total Trip</th><th>Tindakan</th></tr></thead><tbody>${
+ list.map(d=>`<tr><td>${d.photo?`<img class="foto-thumb" src="${d.photo}" alt="Foto ${esc(d.name)}" data-photo="${d.photo}" data-photoname="${esc(d.name)}">`:`<div class="foto-empty">👤</div>`}</td><td><b>${esc(d.name)}</b><div class="sm2">${esc(d.addr||"")}</div></td><td>${esc(d.phone||"-")}</td><td>${esc(d.simno||"-")}</td><td>${exp(d.exp)}</td><td><span class="tag ${busy("driver",d.id)?"busy":""}">${busy("driver",d.id)?"Bertugas":"Tersedia"}</span></td><td>${tripCount(d.id)} trip</td><td><button class="btn sm" data-edit="driver:${d.id}">Ubah</button> <button class="btn sm del" data-del="driver:${d.id}">Hapus</button></td></tr>`).join("")||'<tr><td colspan="8" class="empty">Belum ada pengemudi. Klik + Tambah Pengemudi.</td></tr>'}</tbody></table></div>`;
+}
+const rp=n=>"Rp "+Math.round(n||0).toLocaleString("id-ID");
+const dday=d=>d?Math.ceil((new Date(d)-Date.now())/864e5):null;
+function exp(d){const n=dday(d);if(n===null)return"-";const t=n<0?"bad":n<=30?"warn":"";return `<span class="tag ${t}">${d}${n<0?" (habis)":n<=30?" ("+n+" hari)":""}</span>`}
+function bars(rows,f){const mx=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(r=>`<div class="br"><i style="width:${Math.max(3,r[1]/mx*100)}%"></i><span>${esc(r[0])}</span><b>${f(r[1])}</b></div>`).join(""):'<div class="empty">Belum ada data.</div>'}
+function dash(){
+ const S=db.ships,rev=S.reduce((a,s)=>a+(+s.tarif||0),0),cost=S.reduce((a,s)=>a+(+s.biaya||0),0);
+ const by=(fn,val)=>{const m={};S.forEach(s=>{const k=fn(s)||"-";m[k]=(m[k]||0)+val(s)});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,6)};
+ const warn=[...db.trucks.map(tr=>[tr.plat,"STNK",tr.stnk]),...db.trucks.map(tr=>[tr.plat,"KIR",tr.kir]),...db.drivers.map(d=>[d.name,"SIM",d.exp])].filter(x=>x[2]&&dday(x[2])<=30).sort((a,b)=>dday(a[2])-dday(b[2]));
+ const st=(v,l)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+ return `<div class="page-title"><h2>Manajemen Terpadu <span>综合管理</span></h2><p>Ringkasan • Armada & Pengemudi ada di sub-menu kiri di bawah menu ini.</p></div>
+ <div class="grid" style="margin-bottom:12px"><div class="panel"><h2>Manajemen Armada</h2><div class="sm2">${db.trucks.length} unit • ${db.trucks.filter(tr=>!busy("truck",tr.id)).length} tersedia</div><div class="bar" style="margin-top:8px"><button class="btn pri sm" data-tab="armada">Buka Manajemen Armada →</button><button class="btn sm" data-new="truck">+ Tambah Armada</button></div></div>
+ <div class="panel"><h2>Manajemen Pengemudi</h2><div class="sm2">${db.drivers.length} sopir • ${db.drivers.filter(d=>busy("driver",d.id)).length} bertugas</div><div class="bar" style="margin-top:8px"><button class="btn pri sm" data-tab="pengemudi">Buka Manajemen Pengemudi →</button><button class="btn sm" data-new="driver">+ Tambah Pengemudi</button></div></div></div>
+ <div class="stats">${st(db.orders.filter(o=>o.status==="baru").length,"Pesanan menunggu")}${st(S.length,"Total pengiriman")}${st(active().length,"Sedang berjalan")}${st(rp(rev),"Pendapatan")}${st(rp(cost),"Biaya operasional")}${st(rp(rev-cost)+(rev?" ("+Math.round((rev-cost)/rev*100)+"%)":""),"Margin")}</div>
+ <div class="grid"><div class="panel"><h2>Pendapatan per Pelanggan <span style="font-size:12px;color:var(--mute);font-weight:500">按客户收入</span></h2>${bars(by(s=>s.cust,s=>+s.tarif||0),rp)}</div>
+ <div class="panel"><h2>Jumlah Trip per Sopir <span style="font-size:12px;color:var(--mute);font-weight:500">司机趟次</span></h2>${bars(by(s=>driver(s.driver)?.name,()=>1),n=>n+" trip")}</div>
+ <div class="panel"><h2>Dokumen Segera Habis <span style="font-size:12px;color:var(--mute);font-weight:500">证件即将过期</span></h2>${warn.length?warn.map(w=>`<div class="br"><span>${esc(w[0])} · ${w[1]}</span><b>${exp(w[2])}</b></div>`).join(""):'<div class="empty">Semua dokumen masih berlaku lebih dari 30 hari.</div>'}</div></div>`;
+}
+function armada(){return fleet()}
+function ordersLegacy(){
+ const O=db.orders,nb=O.filter(o=>o.status==="baru").length;
+ return `<div class="stats"><div class="stat"><b>${nb}</b><span>Menunggu pengiriman</span></div><div class="stat"><b>${O.length-nb}</b><span>Sudah dikirim</span></div></div><div class="wrap"><table><thead><tr><th>No. pesanan</th><th>Pelanggan</th><th>Rute</th><th>Muatan</th><th>Tarif</th><th>Status</th><th></th></tr></thead><tbody>${O.map(o=>`<tr><td>${esc(o.no)}</td><td>${esc(o.cust)}</td><td>${esc(tripName(o))}</td><td>${esc(o.cargo||"-")}</td><td>${rp(o.tarif)}</td><td><span class="tag ${o.status==="baru"?"warn":""}">${o.status==="baru"?"Menunggu pengiriman":"Dikirim"+(o.shipRef?" · "+esc(o.shipRef):"")}</span></td><td>${o.status==="baru"?`<button class="btn pri sm" data-mkship="${o.id}">Buat pengiriman</button> `:""}<button class="btn sm del" data-delord="${o.id}">Hapus</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">Belum ada pesanan. Klik Tambah pesanan.</td></tr>'}</tbody></table></div>`;
+}
+const F={tab:"menunggu",trip:"",dir:"",no:"",station:"",veh:"",st:"",from:"",to:""};
+const oShip=o=>db.ships.find(x=>x.ref===o.shipRef);
+function tripName(o){if(!o)return "-";const org=(o.origin||"-").trim()||"-";const dest1=((o.dest||"").split(" > ")[0]||"").trim()||"-";const ret=((o.ret||org)||"").trim()||org;return org+" > "+dest1+" > "+ret}
+function shipTripName(s){if(!s)return "-";const o=sOrd(s);if(o)return tripName(o);return tripName(s)}
+function getATD(o){const s=oShip(o);if(!s)return null;return (s.t&&s.t.dep)||(s.log&&s.log[0]&&s.log[0].t)||null}
+function getATA(o){const s=oShip(o);if(!s)return null;return (s.t&&s.t.arr)||oLog(o,"bongkar")||null}
+function getATDShip(s){if(!s)return null;return (s.t&&s.t.dep)||(s.log&&s.log[0]&&s.log[0].t)||null}
+function getATAShip(s){if(!s)return null;return (s.t&&s.t.arr)||(s.log&&s.log.find(l=>l.s==="bongkar")&&s.log.find(l=>l.s==="bongkar").t)||null}
+const oStage=o=>o.status==="baru"?"menunggu":(oShip(o)?.status==="gudang"?"ended":"handedover");
+const oStatus=o=>o.status==="baru"?"Pending":(oShip(o)?STATUS.find(x=>x.k===oShip(o).status).n:"Dikirim");
+const oLog=(o,k)=>{const l=oShip(o)?.log.find(x=>x.s===k);return l?l.t:null};
+const dt=t=>t?new Date(t).toLocaleString("id-ID",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"-";
+function ordList(){return db.orders.filter(o=>{
+ if(oStage(o)!==F.tab)return false;
+ if(F.trip){const _s=oShip(o);if(!_s||_s.status!==F.trip)return false}
+ 
+ if(F.no&&!(o.no||"").toLowerCase().includes(F.no.toLowerCase()))return false;
+ if(F.station&&![o.origin,o.dest,o.ret].join(" ").toLowerCase().includes(F.station.toLowerCase()))return false;
+ if(F.veh&&!(o.veh||"").includes(F.veh))return false;
+ if(F.st&&oStatus(o)!==F.st)return false;
+ const d=(o.std||"").slice(0,10);
+ if(F.from&&(!d||d<F.from))return false;
+ if(F.to&&(!d||d>F.to))return false;
+ return true})}
+function orders(){
+ const L=ordList(),vehs=[...new Set(db.trucks.map(t=>t.type))];
+ const cnt=k=>db.orders.filter(o=>oStage(o)===k).length;
+ const tabs=(arr,cur,at)=>arr.map(a=>`<button class="ot" ${at}="${a[0]}" aria-selected="${cur===a[0]}">${a[1]}</button>`).join("");
+ const sel=(id,opts,v)=>`<select id="${id}"><option value="">Semua</option>${opts.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}</select>`;
+ const row=o=>{const g=oStage(o);return `<tr><td>${esc(o.no)}</td><td>${esc(tripName(o))}<div class="sm2">${esc(o.cust)}</div></td><td><div class="sm2">Asal: ${esc(o.origin)}</div><div class="sm2">Bongkar: ${esc(o.dest)}</div><div class="sm2">Kembali: ${esc(o.ret)}</div></td><td>${esc(o.veh||"-")}</td><td><span class="sm2">STD</span> ${dt(o.std)}<br><span class="sm2">STA</span> ${dt(o.sta)}</td><td><span class="sm2">ATD</span> ${dt(getATD(o))}<br><span class="sm2">ATA</span> ${dt(getATA(o))}</td><td><span class="tag ${g==="menunggu"?"warn":g==="ended"?"":"busy"}">${oStatus(o)}</span></td><td>${o.status==="baru"?`<button class="btn pri sm" data-mkship="${o.id}">Assign/Handover</button> `:""}${oShip(o)?`<button class="btn sm" data-gotoboard="${oShip(o).id}" title="Lihat perjalanan ini di Manajemen Perjalanan">Perjalanan →</button> `:""}<button class="btn sm" data-view="${o.id}">Lihat</button> <button class="btn sm del" data-delord="${o.id}">Hapus</button></td></tr>${open.has(o.id)?`<tr><td colspan="9" class="sm2">Pelanggan: ${esc(o.cust)} · Rute: ${esc((o.route||[]).map((rr,idx)=>(idx+1)+". "+((rr.customer||"")?rr.customer+" — ":"")+rr.station).join(" | ")||"-")} · Muatan: ${esc(o.cargo||"-")} · Cost type: ${esc(o.cost||"-")}${o.vendor?" ("+esc(o.vendor)+")":""}${o.cot?" · COT/MDT":""} · Kendaraan: ${esc((o.vehicles||[]).map(v=>v.type+" x"+v.qty+(v.plat?" "+v.plat:"")).join(", ")||"-")} · No. DO pengiriman: ${esc(o.shipRef||"-")}</td></tr>`:""}`};
+ const cntShip=k=>db.ships.filter(s=>s.status===k).length;
+ const tripLabel={muat:"Proses Muat",bongkar:"Tiba di tujuan Bongkar",gudang:"Menunggu Muat"}[F.trip]||"";
+ const card=(key,label,sub,count,cls,active)=>`<button type="button" class="status-card ${cls} ${active?"active":""}" data-tripstat="${key}"><b>${count}</b><span>${label}</span><small>${sub}</small></button>`;
+ return `<div class="page-title"><h2>Manajemen Pesanan <span>订单管理</span></h2><p>Semua status perjalanan — klik kartu untuk filter. &nbsp;|&nbsp; 所有行程状态 — 点击卡片筛选</p></div>
+ <div class="status-grid">
+  ${card("menunggu","Menunggu","待发货 / Belum jalan",cnt("menunggu"),"c-orange",F.tab==="menunggu"&&!F.trip)}
+  ${card("handedover","Handedover","已交接 / Sudah jalan",cnt("handedover"),"",F.tab==="handedover"&&!F.trip)}
+  ${card("ended","Ended","已结束 / Selesai",cnt("ended"),"c-green",F.tab==="ended"&&!F.trip)}
+  ${card("muat","Proses Muat","装货中 / Muat",cntShip("muat"),"c-orange",F.trip==="muat")}
+  ${card("bongkar","Tiba di tujuan Bongkar","已到卸货地 / Sudah sampai tujuan bongkar",cntShip("bongkar"),"c-purple",F.trip==="bongkar")}
+  ${card("gudang","Menunggu Muat","已到装货地 / Sudah tiba di lokasi muat",cntShip("gudang"),"c-green",F.trip==="gudang")}
+ </div>
+ ${F.trip?`<div class="info">Filter perjalanan: <b>${tripLabel}</b> — menampilkan pesanan dengan status perjalanan tersebut. <button class="btn sm" data-tripstat="${F.tab}">✕ Hapus filter perjalanan</button></div>`:""}
+ <div class="time-legend"><b>STD</b> = Jadwal Berangkat (Scheduled Departure) &nbsp;•&nbsp; <b>STA</b> = Jadwal Tiba (Scheduled Arrival) &nbsp;•&nbsp; <b>ATD</b> = Aktual Berangkat (Actual Departure) &nbsp;•&nbsp; <b>ATA</b> = Aktual Tiba di tujuan Bongkar (Actual Arrival). Berlaku sama di Manajemen Pesanan, Perintah, Tugas, dan Manajemen Perjalanan.</div>
+ <div class="otabs">${tabs([["menunggu","Menunggu ("+cnt("menunggu")+")"],["handedover","Handedover ("+cnt("handedover")+")"],["ended","Ended ("+cnt("ended")+")"]],F.tab,"data-otab")}</div>
+ <div class="info">Rentang tampilan: ${esc(F.from||"awal")} sampai ${esc(F.to||"sekarang")}. Ubah lewat filter tanggal STD. Jika pesanan tidak muncul, perluas rentang atau isi nomor pesanan langsung.</div>
+ <div class="filt"><label>Nomor pesanan<input id="fNo" value="${esc(F.no)}" placeholder="Mohon masukkan"></label><label>Station<select id="fStation" class="fStation"><option value="">Semua</option>${[...new Set(["Gudang Karawang",...db.dests.map(d=>d.name),...db.custs.map(c=>c.name),...db.orders.flatMap(o=>[o.origin,o.dest,o.ret])])].filter(Boolean).map(x=>`<option${x===F.station?" selected":""}>${esc(x)}</option>`).join("")}</select></label><label>Jenis kendaraan${sel("fVeh",vehs,F.veh)}</label><label>Status${sel("fSt",["Pending","Proses Muat","Tiba di tujuan Bongkar","Menunggu Muat"],F.st)}</label><label>STD dari<input id="fFrom" type="date" value="${esc(F.from)}"></label><label>STD sampai<input id="fTo" type="date" value="${esc(F.to)}"></label></div>
+ <div class="bar"><button class="btn pri" id="oSearch">Cari</button><button class="btn" id="oReset">Reset</button><button class="btn" data-tab="board">Ke Manajemen Perjalanan</button><button class="btn" data-tab="tugas">Ke Tugas Pengemudi</button><button class="btn" id="oImport">📥 Impor Excel Pesanan</button><button class="btn" id="oTemplate">📄 Template Pesanan</button><button class="btn pri" id="oExportXls">📤 Ekspor Perjalanan Excel</button><button class="btn" id="oExport">Salin data untuk Excel</button><span id="oMsg" class="sm2"></span></div><div class="sm2">Impor massal: unduh Template Pesanan, isi di Excel, simpan sebagai .csv / .xlsx lalu klik Impor. Ekspor mengunduh data yang tampil sesuai filter saat ini.</div>
+ <div class="wrap"><table><thead><tr><th>Nomor pesanan</th><th>Nama trip</th><th>Station</th><th>Kendaraan</th><th>STD / STA</th><th>ATD / ATA</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>${L.map(row).join("")||'<tr><td colspan="8" class="empty">Tidak ada pesanan pada tab dan filter ini.</td></tr>'}</tbody></table></div>`;
+}
+let ordRoute=[],ordVeh=[],infoQ="";
+function syncOrd(){
+ const rs=[...document.querySelectorAll("#rtRows tr")];if(rs.length)ordRoute=rs.map((r,idx)=>{const _rd=r.querySelector(".rd");const dep=_rd?_rd.value:"";const old=ordRoute[idx]||{};return {station:r.querySelector(".rs").value,customer:(r.querySelector(".rcust")?.value||old.customer||"").trim(),arr:r.querySelector(".ra").value,dep:dep,depDeleted:dep===""?(old.depDeleted===true):false}});
+ const vs=[...document.querySelectorAll("#vhRows tr")];if(vs.length)ordVeh=vs.map(r=>({type:r.querySelector(".vt").value,qty:+r.querySelector(".vq").value||1,plat:r.querySelector(".vp").value.trim()}));
+}
+function drawRoute(){
+  const _dests=[...new Set(db.dests.map(d=>d.name).filter(Boolean))];
+  const _custs=[...new Set(db.custs.map(c=>c.name).filter(Boolean))];
+  const _originName=(ordRoute[0]?.station||"Gudang Karawang").trim();
+  const _all=[...new Set(["Gudang Karawang",..._dests,..._custs,...ordRoute.map(r=>r.station).filter(Boolean)])];
+  document.getElementById("rtRows").innerHTML=ordRoute.map((r,i)=>{
+    const _isLast = i===ordRoute.length-1;
+    const _isOrigin = i>0 && r.station && r.station.trim()!=="" && r.station.trim()===_originName;
+    const _opts=`<option value="">Pilih tujuan</option><optgroup label="Origin / Gudang"><option value="Gudang Karawang"${r.station==="Gudang Karawang"?" selected":""}>Gudang Karawang</option></optgroup><optgroup label="Tujuan Bongkar">${_dests.map(n=>`<option value="${esc(n)}"${n===r.station?" selected":""}>${esc(n)}</option>`).join("")}</optgroup><optgroup label="Nama Customer">${_custs.map(n=>`<option value="${esc(n)}"${n===r.station?" selected":""}>${esc(n)}</option>`).join("")}</optgroup>${r.station&&!_all.includes(r.station)?`<option value="${esc(r.station)}" selected>${esc(r.station)}</option>`:""}`;
+    let _depCell;
+    if(_isLast){
+      _depCell=`<span class="no-dep">— Tanpa Departure • Origin / Selesai</span><input type="hidden" class="rd" value="">`;
+    } else {
+      _depCell=`<div style="display:flex;gap:4px;align-items:center"><input class="rd" type="datetime-local" value="${r.dep||""}" aria-label="Schedule time of departure" ${i===0?"required":""}>${i>0&&r.dep?`<button type="button" class="btn sm del" data-rtdepdel="${i}" title="Kosongkan Departure saja — Arrive tetap tersimpan">✕</button>`:""}</div>`;
+    }
+    return `<tr><td><select class="rs" aria-label="Pilih tujuan">${_opts}</select>${_isOrigin?` <span class="tag">Origin</span>`:""}</td><td><input class="ra" type="datetime-local" value="${r.arr||""}" aria-label="Schedule time of arrive"></td><td>${_depCell}</td><td>${i?`<button type="button" class="btn sm del" data-rtdel="${i}">Hapus</button>`:""}</td></tr>`}).join("")}
+function drawVeh(){const ty=[...new Set(db.trucks.map(t=>t.type))];document.getElementById("vhRows").innerHTML=ordVeh.map((v,i)=>`<tr><td><select class="vt" aria-label="Jenis kendaraan"><option value="">Mohon pilih</option>${ty.map(t=>`<option${t===v.type?" selected":""}>${esc(t)}</option>`).join("")}</select></td><td><div class="qty"><button type="button" class="btn sm" data-vq="${i}:-1" aria-label="Kurangi">&minus;</button><input class="vq" type="number" min="1" value="${v.qty}" aria-label="Kuantitas"><button type="button" class="btn sm" data-vq="${i}:1" aria-label="Tambah">+</button></div></td><td><select class="vp" aria-label="Plat nomor kendaraan — pilih dari Armada"><option value="">Pilih plat</option>${db.trucks.map(tr=>`<option value="${esc(tr.plat)}"${tr.plat===v.plat?" selected":""}>${esc(tr.plat)} · ${esc(tr.type)}</option>`).join("")}${v.plat&&!db.trucks.some(tr=>tr.plat===v.plat)?`<option value="${esc(v.plat)}" selected>${esc(v.plat)}</option>`:""}</select></td><td>${ordVeh.length>1?`<button type="button" class="btn sm del" data-vdel="${i}">Hapus</button>`:""}</td></tr>`).join("")}
+function ordOk(e){syncOrd();const rs=ordRoute.filter(x=>x.station.trim());if(rs.length<2){e.preventDefault();document.getElementById("eOrd").textContent="Isi departure origin dan minimal satu tujuan bongkar.";return false}if(!rs[0].dep){e.preventDefault();document.getElementById("eOrd").textContent="Schedule time Departure pertama (origin) wajib diisi.";return false}return true}
+function readOrd(f){syncOrd();const r=ordRoute.filter(x=>x.station.trim()),o=r[0].station.trim(),t=ordVeh.filter(v=>v.type||v.plat);const lastStation=r.length?r[r.length-1].station.trim():o;
+ return{origin:o,dest:r.slice(1).map(x=>{const st=x.station.trim(),cu=(x.customer||"").trim();return cu?cu+" — "+st:st}).join(" > "),ret:lastStation,route:r,vehicles:t,veh:[...new Set(t.map(v=>v.type).filter(Boolean))].join(", "),std:r[0].dep,sta:r[r.length-1].arr,cost:f.cost.value,trip:"By Land",cot:f.cot.checked,vendor:f.vendor.value.trim()}}
+document.getElementById("fOrd").addEventListener("change",e=>{if(e.target.name==="cost"){const v=e.target.form.vendor;v.disabled=e.target.value==="In House";if(v.disabled)v.value=""}});
+function openOrd(){const f=document.getElementById("fOrd");f.reset();
+ ordRoute=[{station:"Gudang Karawang",customer:"",arr:"",dep:"",depDeleted:false},{station:"",customer:"",arr:"",dep:"",depDeleted:false}];ordVeh=[{type:"",qty:1,plat:""}];
+ f.cust.innerHTML=db.custs.map(c=>`<option>${esc(c.name)}</option>`).join("");
+ document.getElementById("dl").innerHTML=db.dests.map(d=>`<option value="${esc(d.name)}">`).join("")+'<option value="Gudang Karawang">';
+ f.vendor.disabled=true;drawRoute();drawVeh();
+ document.getElementById("eOrd").textContent=db.custs.length?"":"Tambahkan customer dulu di menu Informasi Customer.";
+ document.getElementById("dOrd").showModal()}
+document.getElementById("gfMap").addEventListener("click",e=>{const f=document.getElementById("fRes"),la=f.g1.value.trim(),lo=f.g2.value.trim(),q=la&&lo?la+","+lo:(la||f.c.value.trim()||f.a.value.trim());e.currentTarget.href=q?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q):"https://www.google.com/maps"});
+function readGeo(f){let la=f.g1.value.trim(),lo=f.g2.value.trim();
+ const mm=la.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);if(mm&&!lo){la=mm[1];lo=mm[2]}
+ if(!la&&!lo)return null;
+ const a=parseFloat(la),b=parseFloat(lo),r=+f.g3.value||200;
+ if(!(Math.abs(a)<=90)||!(Math.abs(b)<=180)){document.getElementById("eRes").textContent="Latitude harus -90 sampai 90 dan longitude -180 sampai 180.";return false}
+ return{lat:a,lng:b,rad:r}}
+const PF={tab:"muat",q:""};
+const STEPS=[["arr","Actual arrival"],["unseal","Unsealed"],["unload","Unloaded"],["loading","Loading"],["loaded","Loaded"],["sealed","Sealed"],["dep","Actual departure"]];
+const sOrd=s=>db.orders.find(o=>o.shipRef===s.ref);
+function board(){
+ const f=PF.q.trim().toLowerCase();
+ const _allShips=db.ships;
+ const L=(PF.tab==="semua"?[..._allShips]:_allShips.filter(s=>s.status===PF.tab)).filter(s=>{if(!f)return true;const o=sOrd(s);return [s.ref,s.origin,s.dest,s.cust,truck(s.truck)?.plat,driver(s.driver)?.name,o?.vendor].join(" ").toLowerCase().includes(f)});
+ const _cnt=k=>_allShips.filter(s=>s.status===k).length;
+ const tabs=`<button class="ot" data-ptab="semua" aria-selected="${PF.tab==="semua"}">Semua (${_allShips.length})</button>`+STATUS.map(st=>`<button class="ot" data-ptab="${st.k}" aria-selected="${PF.tab===st.k}">${st.n} (${_cnt(st.k)})</button>`).join("");
+ const _card=(key,label,sub,count,cls)=>`<button type="button" class="status-card ${cls} ${PF.tab===key?"active":""}" data-ptab="${key}"><b>${count}</b><span>${label}</span><small>${sub}</small></button>`;
+ const row=s=>{const o=sOrd(s),r=o?.route?.[0]||{},t=s.t||{},tk=truck(s.truck),dep=t.dep||s.log.find(l=>l.s==="bongkar")?.t;
+  const next=(STEPS.find(x=>!t[x[0]])||STEPS[0])[0];
+  const _oId=o?.id||"";
+  const act=(s.status==="muat"?`<select data-stepsel="${s.id}" aria-label="Langkah">${STEPS.map(x=>`<option value="${x[0]}"${x[0]===next?" selected":""}>${x[1]}</option>`).join("")}</select> <button class="btn pri sm" data-rec="${s.id}">Catat waktu</button> `:"")+(s.status==="bongkar"?`<button class="btn pri sm" data-adv="${s.id}">Ke Menunggu Muat</button> `:"")+`${_oId?`<button class="btn sm" data-gotoorder="${_oId}" title="Lihat pesanan asal di Manajemen Pesanan">Lihat Pesanan</button> `:""}<button class="btn sm" data-gototugas="${s.driver||""}" title="Lihat tugas sopir ini">Tugas Sopir</button> <button class="btn sm del" data-delship="${s.id}">Hapus</button>`;
+  const ret=esc(s.ret||s.origin||"-"); // Kembali = station terakhir, otomatis — tidak bisa diketik / diubah manual
+  const _stName=(STATUS.find(x=>x.k===s.status)?.n||s.status);
+  return `<tr><td>${esc(s.ref)}</td><td class="trip-cell">${esc(shipTripName(s))}<div class="kembali-line">Kembali: <b>${ret}</b> <span class="sm2">(otomatis)</span></div></td><td><span class="tag ${s.status==="muat"?"warn":s.status==="bongkar"?"busy":""}">${_stName}</span></td><td>${esc(o?.trip||"By Land")}</td><td>${esc(s.cust||"-")}</td><td>${esc(tk?.type||"-")}</td><td>${esc(tk?.plat||"-")}</td><td>${esc(driver(s.driver)?.name||"-")}</td><td>${esc(o?.vendor||"-")}</td><td>${dt(r.arr)}</td><td>${dt(t.arr)}</td><td>${dt(t.unseal)}</td><td>${dt(t.unload)}</td><td>${dt(s.log[0].t)}</td><td>${dt(t.loading)}</td><td>${dt(t.loaded)}</td><td>${dt(t.sealed)}</td><td>${dt(r.dep)}</td><td>${dt(dep)}</td><td>${act}</td></tr>`};
+ const _emptyMsg = L.length===0 ? (_allShips.length>0 ? `Tidak ada perjalanan pada tab ini. Total ada ${_allShips.length} perjalanan — klik <b>Semua</b> untuk melihat semuanya, atau klik tab lain.` : `Belum ada perjalanan. Buat Pesanan lalu klik Assign / Handover.`) : "";
+ return `<div class="page-title"><h2>Manajemen Perjalanan <span>行程管理</span></h2><p>Semua perjalanan dari semua layanan — terhubung ke Manajemen Pesanan, Perintah, Tugas Sopir, Armada & Pengemudi.</p></div>
+ <div class="status-grid">${_card("semua","Semua Perjalanan","全部行程 / Semua status",_allShips.length,"")}${_card("muat","Proses Muat","装货中 / Muat",_cnt("muat"),"c-orange")}${_card("bongkar","Tiba di tujuan Bongkar","已到卸货地 / Sudah sampai tujuan bongkar",_cnt("bongkar"),"c-purple")}${_card("gudang","Menunggu Muat","已到装货地 / Siap muat lagi",_cnt("gudang"),"c-green")}</div>
+ <div class="otabs">${tabs}</div><div class="time-legend"><b>STD</b> = Jadwal Berangkat &nbsp;•&nbsp; <b>STA</b> = Jadwal Tiba &nbsp;•&nbsp; <b>ATD</b> = Aktual Berangkat &nbsp;•&nbsp; <b>ATA</b> = Aktual Tiba di tujuan Bongkar — sama seperti di Manajemen Pesanan. &nbsp;|&nbsp; <b>Alur:</b> Pesanan → Assign (pilih Armada & Sopir) → Perjalanan → Tugas Sopir → Tiba di tujuan Bongkar → Menunggu Muat → Pesanan baru lagi.</div>${PF.tab==="gudang"?`<div class="info">Menunggu Muat = mobil sudah tiba di lokasi muat sesuai destinasi terakhir — sudah kembali ke Origin / lokasi muat, siap muat lagi.</div>`:""}<div class="bar"><input type="search" id="pq" value="${esc(PF.q)}" placeholder="Cari nomor, nama trip, customer, plat, sopir, atau agency" aria-label="Pencarian"><button class="btn" data-ptab="semua">Lihat Semua</button><button class="btn" data-tab="orders">Ke Manajemen Pesanan</button><button class="btn" data-tab="tugas">Ke Tugas Pengemudi</button><span class="sm2">Menampilkan ${L.length} dari ${_allShips.length} perjalanan.</span></div><div class="wrap wide"><table><thead><tr><th>LH trip number</th><th>LH trip name</th><th>Status Perjalanan</th><th>Trip type</th><th>Customer name (tempat muat)</th><th>Vehicle type</th><th>Vehicle plate number</th><th>Driver</th><th>Agency name</th><th>STA — Schedule Arrival</th><th>ATA — Actual Arrival</th><th>Unsealed time</th><th>Unloaded time</th><th>Assign time</th><th>Loading time</th><th>Loaded time</th><th>Sealed time</th><th>STD — Schedule Departure</th><th>ATD — Actual Departure</th><th>Tindakan</th></tr></thead><tbody>${L.map(row).join("")||'<tr><td colspan="20" class="empty">'+_emptyMsg+'</td></tr>'}</tbody></table></div>`}
+function perintah(){
+ const L=db.orders.filter(o=>o.status==="baru"&&!(o.vehicles||[]).some(v=>v.plat));
+ return `<div class="info">Perintah pengiriman berisi pesanan yang data kendaraannya belum diisi. Klik Isi kendaraan untuk memilih armada dan sopir, lalu pesanan masuk ke Manajemen Perjalanan.</div><div class="wrap"><table><thead><tr><th>Nomor pesanan</th><th>Customer</th><th>Rute</th><th>STD / STA</th><th>ATD / ATA</th><th>Kendaraan diminta</th><th>Tindakan</th></tr></thead><tbody>${L.map(o=>`<tr><td>${esc(o.no)}</td><td>${esc(o.cust)}</td><td>${esc(tripName(o))}<div class="sm2">Kembali: ${esc(o.ret)}</div></td><td><span class="sm2">STD</span> ${dt(o.std)}<br><span class="sm2">STA</span> ${dt(o.sta)}</td><td><span class="sm2">ATD</span> ${dt(getATD(o))}<br><span class="sm2">ATA</span> ${dt(getATA(o))}</td><td>${esc(o.veh||"-")}</td><td><button class="btn pri sm" data-mkship="${o.id}">Isi kendaraan</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">Semua pesanan sudah punya data kendaraan.</td></tr>'}</tbody></table></div>`}
+let tgD="";
+function tugas(){
+ const act=db.ships.filter(s=>s.status!=="gudang"),D=db.drivers.filter(d=>!tgD||d.id===tgD);
+ const rows=D.map(d=>{const L=act.filter(s=>s.driver===d.id);
+  return L.length?L.map((s,i)=>{const st=STATUS.find(x=>x.k===s.status);return `<tr><td>${i?"":esc(d.name)}</td><td>${esc(s.ref)}</td><td>${esc(truck(s.truck)?.plat||"-")}</td><td>${esc(shipTripName(s))}<div class="sm2">Kembali: ${esc(s.ret||s.origin||"-")}</div></td><td><span class="sm2">STD</span> ${dt(sOrd(s)?.std)}<br><span class="sm2">STA</span> ${dt(sOrd(s)?.sta)}</td><td><span class="sm2">ATD</span> ${dt(getATDShip(s))}<br><span class="sm2">ATA</span> ${dt(getATAShip(s))}</td><td><span class="tag busy">${st.n}</span></td><td>${st.next?`<button class="btn pri sm" data-adv="${s.id}">${st.next}</button> `:""}<button class="btn sm" data-gotoboard="${s.id}">Perjalanan →</button></td></tr>`}).join(""):`<tr><td>${esc(d.name)}</td><td colspan="7" class="sm2">Tidak ada tugas</td></tr>`}).join("");
+ return `<div class="bar"><label style="margin:0;display:flex;gap:8px;align-items:center">Sopir<select id="tgD" style="width:auto"><option value="">Semua sopir</option>${db.drivers.map(d=>`<option value="${d.id}"${d.id===tgD?" selected":""}>${esc(d.name)}</option>`).join("")}</select></label></div><div class="wrap"><table><thead><tr><th>Sopir</th><th>No. DO</th><th>Kendaraan</th><th>Rute</th><th>STD / STA</th><th>ATD / ATA</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="empty">Belum ada sopir.</td></tr>'}</tbody></table></div>`}
+document.addEventListener("change",e=>{if(e.target.id==="tgD"){tgD=e.target.value;render()}});
+function infoView(kind){const cu=kind==="cust",L=(cu?db.custs:db.dests).filter(x=>!infoQ.trim()||[x.name,x.addr,x.contact].join(" ").toLowerCase().includes(infoQ.trim().toLowerCase()));
+ return `<div class="bar"><button class="btn pri" data-new="${kind}">${cu?"Tambah customer":"Tambah tujuan bongkar"}</button><button class="btn" data-import-info="${kind}">📥 Impor Excel ${cu?"Customer":"Tujuan Bongkar"}</button><button class="btn" data-template-info="${kind}">📄 Template ${cu?"Customer":"Tujuan Bongkar"}</button><button class="btn" data-export-info="${kind}">📤 Ekspor Excel</button></div><div class="sm2">Impor massal: unduh Template, isi di Excel, simpan sebagai .csv / .xlsx lalu klik Impor.</div><div class="bar"><input type="search" id="iq" value="${esc(infoQ)}" placeholder="${cu?"Cari customer":"Cari tujuan bongkar"}" aria-label="Pencarian"></div><div class="wrap"><table><thead><tr><th>${cu?"Customer":"Tujuan bongkar"}</th><th>Kontak / telepon</th><th>Alamat</th><th>Geofence</th><th>Jumlah pesanan</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.contact||"-")}</td><td>${esc(x.addr||"-")}</td><td>${x.geo?x.geo.lat.toFixed(5)+", "+x.geo.lng.toFixed(5)+'<div class="sm2">Radius '+x.geo.rad+' m</div>':"-"}</td><td>${db.orders.filter(o=>cu?o.cust===x.name:(o.dest||"").split(" > ").includes(x.name)).length}</td><td><button class="btn sm" data-edit="${kind}:${x.id}">Ubah</button> <button class="btn sm del" data-del="${kind}:${x.id}">Hapus</button></td></tr>`).join("")||'<tr><td colspan="6" class="empty">Belum ada data.</td></tr>'}</tbody></table></div>`}
+document.getElementById("fOrd").addEventListener("submit",e=>{
+ const f=e.target;
+ if(!ordOk(e))return;
+ db.orders.unshift({id:uid(),no:"PS-"+String(db.orders.length+1).padStart(4,"0"),cust:f.cust.value.trim(),cargo:f.cargo.value.trim(),...readOrd(f),status:"baru"});
+ save();render();
+});
+/* events */
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.tab){tab=b.dataset.tab;render();return}
+ if(b.dataset.close){b.closest("dialog").close();return}
+ if(b.dataset.log){open.has(b.dataset.log)?open.delete(b.dataset.log):open.add(b.dataset.log);render();return}
+ /* Ubah tempat kembali dihapus — Kembali otomatis = station terakhir */
+ if(b.dataset.ptab){PF.tab=b.dataset.ptab;render();return}
+ if(b.dataset.gotoboard){const _s=db.ships.find(x=>x.id===b.dataset.gotoboard);if(_s){tab="board";PF.tab=_s.status;PF.q=_s.ref;render()}return}
+ if(b.dataset.gotoorder){const _o=db.orders.find(x=>x.id===b.dataset.gotoorder);if(_o){tab="orders";F.tab=_o.status==="baru"?"menunggu":(oShip(_o)?.status==="gudang"?"ended":"handedover");F.trip="";F.no=_o.no;open.add(_o.id);render()}return}
+ if(b.dataset.gototugas){tab="tugas";tgD=b.dataset.gototugas||"";render();return}
+ if(b.dataset.rec){const s=db.ships.find(x=>x.id===b.dataset.rec),k=document.querySelector('[data-stepsel="'+s.id+'"]').value;s.t=s.t||{};s.t[k]=now();if(k==="dep"&&s.status==="muat"){s.status="bongkar";s.log.push({s:"bongkar",t:now()})}save();render();return}
+ if(b.id==="gfLoc"){const f=document.getElementById("fRes"),m=document.getElementById("gfMsg");try{navigator.geolocation.getCurrentPosition(p=>{f.g1.value=p.coords.latitude.toFixed(6);f.g2.value=p.coords.longitude.toFixed(6);m.textContent="Lokasi terisi.";updateGfMap()},()=>{m.textContent="Lokasi tidak diizinkan. Isi koordinat manual."})}catch(x){m.textContent="Lokasi tidak tersedia. Isi koordinat manual."}return}
+ 
+ if(b.dataset.edit){const [k,id]=b.dataset.edit.split(":");if(k==="truck")openTruck(db.trucks.find(x=>x.id===id));else if(k==="driver")openDriver(db.drivers.find(x=>x.id===id));else openRes(k,db[k+"s"].find(x=>x.id===id));return}
+ if(b.id==="rtAdd"){syncOrd();ordRoute.push({station:"",customer:"",arr:"",dep:"",depDeleted:false});drawRoute();return}
+ if(b.dataset.rtdel){syncOrd();ordRoute.splice(+b.dataset.rtdel,1);drawRoute();return}
+ if(b.dataset.rtdepdel){syncOrd();const _i=+b.dataset.rtdepdel;ordRoute[_i].dep="";ordRoute[_i].depDeleted=true;drawRoute();return}
+ if(b.id==="vhAdd"){syncOrd();ordVeh.push({type:"",qty:1,plat:""});drawVeh();return}
+ if(b.dataset.vdel){syncOrd();ordVeh.splice(+b.dataset.vdel,1);drawVeh();return}
+ if(b.dataset.vq){syncOrd();const [i,d]=b.dataset.vq.split(":");ordVeh[i].qty=Math.max(1,ordVeh[i].qty+ +d);drawVeh();return}
+ if(b.dataset.otab!==undefined){F.tab=b.dataset.otab;F.trip="";render();return}
+ if(b.dataset.tripstat!==undefined){const v=b.dataset.tripstat;if(v==="menunggu"){F.tab="menunggu";F.trip=""}else if(v==="handedover"){F.tab="handedover";F.trip=""}else if(v==="ended"){F.tab="ended";F.trip=""}else if(v==="muat"){F.tab="handedover";F.trip="muat"}else if(v==="bongkar"){F.tab="handedover";F.trip="bongkar"}else if(v==="gudang"){F.tab="ended";F.trip="gudang"}render();return}
+ 
+ if(b.dataset.view){open.has(b.dataset.view)?open.delete(b.dataset.view):open.add(b.dataset.view);render();return}
+ if(b.id==="oSearch"){const g=i=>document.getElementById(i).value.trim();F.no=g("fNo");F.station=g("fStation");F.veh=g("fVeh");F.st=g("fSt");F.from=g("fFrom");F.to=g("fTo");render();return}
+ if(b.id==="oReset"){Object.assign(F,{trip:"",dir:"",no:"",station:"",veh:"",st:"",from:"",to:""});render();return}
+ if(b.id==="oExport"){const rows=[["Nomor Pesanan","Nama Trip","Asal","Bongkar","Kembali","Pelanggan","Kendaraan","STD","STA","ATD","ATA","Status"].join("\t"),...ordList().map(o=>[o.no,tripName(o),o.origin,o.dest,o.ret,o.cust,o.veh||"",o.std||"",o.sta||"",getATD(o)||"",getATA(o)||"",oStatus(o)].join("\t"))].join("\n");const m=document.getElementById("oMsg");try{navigator.clipboard.writeText(rows).then(()=>m.textContent="Tersalin. Tempel ke Excel.",()=>m.textContent="Browser menolak menyalin.")}catch(e){m.textContent="Browser menolak menyalin."}return}
+ if(b.id==="oImport"){_pickFile(".csv,.xlsx,.xls,.txt",_importOrdersFile);return}
+ if(b.id==="oTemplate"){_dlTemplatePesanan();return}
+ if(b.id==="oExportXls"){_exportOrdersXls();return}
+ if(b.dataset.importInfo){_pickFile(".csv,.xlsx,.xls,.txt",f=>_importInfoFile(f,b.dataset.importInfo));return}
+ if(b.dataset.templateInfo){_dlTemplateInfo(b.dataset.templateInfo);return}
+ if(b.dataset.exportInfo){_exportInfoXls(b.dataset.exportInfo);return}
+ if(b.dataset.mkship){openShip(db.orders.find(x=>x.id===b.dataset.mkship));return}
+ if(b.dataset.delord){if(b.dataset.armed){db.orders=db.orders.filter(x=>x.id!==b.dataset.delord);save();render()}else{b.dataset.armed="1";b.textContent="Klik lagi untuk hapus"}return}
+ /* Kembali otomatis — tidak bisa diubah manual */
+ if(b.dataset.adv){const s=db.ships.find(x=>x.id===b.dataset.adv);const i=STATUS.findIndex(x=>x.k===s.status);s.status=STATUS[i+1].k;s.log.push({s:s.status,t:now()});save();render();return}
+ if(b.dataset.delship){if(b.dataset.armed===b.dataset.delship){db.ships=db.ships.filter(x=>x.id!==b.dataset.delship);save();render()}else{b.dataset.armed=b.dataset.delship;b.textContent="Klik lagi untuk hapus"}return}
+ if(b.dataset.del){const [k,id]=b.dataset.del.split(":");if(busy(k,id)){b.textContent="Sedang bertugas";return}
+  if(b.dataset.armed){db[k+"s"]=db[k+"s"].filter(x=>x.id!==id);save();render()}else{b.dataset.armed="1";b.textContent="Klik lagi untuk hapus"}return}
+ if(b.dataset.new){if(b.dataset.new==="truck")openTruck();else if(b.dataset.new==="driver")openDriver();else openRes(b.dataset.new);return}
+ if(b.id==="addShip"){tab==="orders"?openOrd():openShip();return}
+ /* Mode gelap dihapus */
+});
+document.addEventListener("input",e=>{if(e.target.id==="pq"){PF.q=e.target.value;const p=e.target.selectionStart;render();const n=document.getElementById("pq");n.focus();n.setSelectionRange(p,p);return}if(e.target.id==="iq"){infoQ=e.target.value;const p=e.target.selectionStart;render();const n=document.getElementById("iq");n.focus();n.setSelectionRange(p,p);return}if(e.target.id==="q"){q=e.target.value;const p=e.target.selectionStart;render();const n=document.getElementById("q");n.focus();n.setSelectionRange(p,p)}});
+function openShip(){
+ const f=document.getElementById("fShip");f.reset();curOrder=arguments[0]||null;
+ if(curOrder){const o=curOrder;f.origin.value=o.origin;f.dest.value=o.dest;f.ret.value=o.ret;f.cust.value=o.cust;f.cargo.value=o.cargo||"";const _info=document.getElementById("shipOrderInfo");if(_info)_info.innerHTML=`<b>${esc(tripName(o))}</b><div class="sm2">Pesanan: ${esc(o.no)} • Pelanggan: ${esc(o.cust)} • Muatan: ${esc(o.cargo||"-")} • STD: ${dt(o.std)} • STA: ${dt(o.sta)}</div><div class="sm2">Pilih Armada (mobil) dan Pengemudi (sopir) di bawah, lalu Simpan untuk Handover.</div>`}else{const _info=document.getElementById("shipOrderInfo");if(_info)_info.innerHTML=`<div class="sm2">Pengiriman baru — isi Armada dan Sopir di bawah.</div>`}
+ const free=(arr,kind,label)=>arr.map(x=>`<option value="${x.id}"${busy(kind,x.id)?" disabled":""}>${esc(label(x))}${busy(kind,x.id)?" (bertugas)":""}</option>`).join("");
+ f.truck.innerHTML=free(db.trucks,"truck",t=>t.plat+" · "+t.type);
+ f.driver.innerHTML=free(db.drivers,"driver",d=>d.name);
+ const ok=!f.truck.selectedOptions[0]?.disabled&&!f.driver.selectedOptions[0]?.disabled;
+ if(!ok){const a=[...f.truck.options].find(o=>!o.disabled),c=[...f.driver.options].find(o=>!o.disabled);if(a)a.selected=true;if(c)c.selected=true}
+ document.getElementById("eShip").textContent=(db.trucks.length&&db.drivers.length)?"":"Tambahkan armada dan pengemudi dulu di Manajemen Terpadu.";
+ document.getElementById("dShip").showModal();
+}
+document.getElementById("fShip").addEventListener("submit",e=>{
+ const f=e.target;
+ if(!f.truck.value||!f.driver.value||f.truck.selectedOptions[0].disabled||f.driver.selectedOptions[0].disabled){e.preventDefault();document.getElementById("eShip").textContent="Pilih armada dan sopir yang tersedia.";return}
+ if(curOrder){curOrder.status="dikirim";curOrder.shipRef=f.ref.value.trim();const tk=truck(f.truck.value);if(tk){curOrder.vehicles=[{type:tk.type,qty:1,plat:tk.plat}];curOrder.veh=tk.type}tab="board"}
+ db.ships.unshift({id:uid(),ref:f.ref.value.trim(),origin:f.origin.value.trim(),dest:f.dest.value.trim(),ret:(f.ret.value.trim()||f.origin.value.trim()),cargo:f.cargo.value.trim(),cust:f.cust.value.trim(),tarif:+f.tarif.value||0,biaya:+f.biaya.value||0,truck:f.truck.value,driver:f.driver.value,status:"muat",log:[{s:"muat",t:now()}]});
+ save();render();
+});
+
+let _gfTimer=null;
+function gfZoomForRadius(r){r=+r||200;if(r<=150)return 18;if(r<=300)return 17;if(r<=600)return 16;if(r<=1200)return 15;if(r<=2500)return 14;if(r<=5000)return 13;return 12}
+function updateGfMap(){
+  const f=document.getElementById("fRes");if(!f)return;
+  const frame=document.getElementById("gfMapFrame"),badge=document.getElementById("gfMapBadge"),addrEl=document.getElementById("gfMapAddr"),circle=document.getElementById("gfCircle");
+  if(!frame)return;
+  let la=(f.g1?.value||"").trim(), lo=(f.g2?.value||"").trim();
+  const mm=la.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+  if(mm&&!lo){la=mm[1];lo=mm[2]}
+  const name=(f.a?.value||"").trim(), addr=(f.c?.value||"").trim();
+  const rad=+f.g3?.value||200;
+  const lat=parseFloat(la), lng=parseFloat(lo);
+  const validLat=!isNaN(lat)&&Math.abs(lat)<=90, validLng=!isNaN(lng)&&Math.abs(lng)<=180;
+  let q="", label="", zoom=gfZoomForRadius(rad);
+  if(validLat&&validLng){q=lat.toFixed(6)+","+lng.toFixed(6);label="📍 "+(name||"Lokasi")+" • "+lat.toFixed(6)+", "+lng.toFixed(6)+" • Radius "+rad+" m"+(addr?" • Alamat: "+addr:"")}
+  else if(addr||name){q=((name? name+" ":"")+addr).trim()||"Karawang, Indonesia";label="🔍 Mencari alamat: "+q+" • Radius "+rad+" m (isi koordinat untuk hasil paling akurat)"}
+  else {q="Karawang, Jawa Barat, Indonesia";label="Isi Latitude / Longitude atau Alamat, peta akan otomatis menyesuaikan area."}
+  const src="https://maps.google.com/maps?q="+encodeURIComponent(q)+"&z="+zoom+"&output=embed";
+  if(frame.dataset.q!==q+"|"+zoom){frame.dataset.q=q+"|"+zoom;frame.src=src}
+  if(badge)badge.textContent=(validLat&&validLng)?"📍 "+lat.toFixed(5)+", "+lng.toFixed(5)+" • Radius "+rad+" m":"🔍 "+(addr||name||"Karawang");
+  if(addrEl)addrEl.textContent=label;
+  if(circle){const s=Math.min(180,Math.max(48,rad/8));circle.style.width=s+"px";circle.style.height=s+"px";circle.title="Radius "+rad+" m (ilustrasi, bukan skala persis)"}
+  const link=document.getElementById("gfMap");if(link)link.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+}
+function debounceGfMap(){clearTimeout(_gfTimer);_gfTimer=setTimeout(updateGfMap,600)}
+let truckEdit=null, driverEdit=null, truckPhotoData="", driverPhotoData="";
+function compressPhoto(file, cb){
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const maxW=900; let w=img.width, h=img.height;
+      if(w>maxW){h=Math.round(h*maxW/w); w=maxW}
+      const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+      cv.getContext("2d").drawImage(img,0,0,w,h);
+      cb(cv.toDataURL("image/jpeg",0.72));
+    };
+    img.onerror=()=>cb(r.result);
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+function openTruck(it){
+  truckEdit=it||null; truckPhotoData=it?.photo||"";
+  const f=document.getElementById("fTruck"); f.reset();
+  document.getElementById("tTruck").textContent=it?"Ubah Armada":"Armada Baru";
+  document.getElementById("eTruck").textContent="";
+  const pv=document.getElementById("truckPhotoPreview");
+  if(it?.photo){pv.src=it.photo; pv.style.display="block"} else pv.style.display="none";
+  if(it){f.plat.value=it.plat||""; f.type.value=it.type||""; f.brand.value=it.brand||""; f.bbm.value=it.bbm||""; f.stnk.value=it.stnk||""; f.kir.value=it.kir||""}
+  document.getElementById("dTruck").showModal();
+}
+function openDriver(it){
+  driverEdit=it||null; driverPhotoData=it?.photo||"";
+  const f=document.getElementById("fDriver"); f.reset();
+  document.getElementById("tDriver").textContent=it?"Ubah Pengemudi":"Pengemudi Baru";
+  document.getElementById("eDriver").textContent="";
+  const pv=document.getElementById("driverPhotoPreview");
+  if(it?.photo){pv.src=it.photo; pv.style.display="block"} else pv.style.display="none";
+  if(it){f.name.value=it.name||""; f.phone.value=it.phone||""; f.simno.value=it.simno||""; f.exp.value=it.exp||""; f.addr.value=it.addr||""}
+  document.getElementById("dDriver").showModal();
+}
+
+let resKind="",resEdit=null;
+function openRes(kind,it){resEdit=it||null;
+ resKind=kind;const f=document.getElementById("fRes");f.reset();
+ document.getElementById("gfBox").hidden=true;
+ document.getElementById("tRes").textContent=kind==="truck"?"Armada baru":"Sopir baru";
+ document.getElementById("lA").firstChild.textContent=kind==="truck"?"Plat nomor":"Nama sopir";
+ document.getElementById("lB").firstChild.textContent=kind==="truck"?"Jenis armada":"Telepon";
+ const nm={truck:["Armada baru","Plat nomor","Jenis armada","STNK/KIR berlaku sampai"],driver:["Sopir baru","Nama sopir","Telepon","SIM berlaku sampai"],cust:["Customer baru","Nama customer","Kontak / telepon","Alamat"],dest:["Tujuan bongkar baru","Nama tujuan bongkar","Kontak / telepon","Alamat"]}[kind];
+ document.getElementById("tRes").textContent=nm[0];document.getElementById("lA").firstChild.textContent=nm[1];document.getElementById("lB").firstChild.textContent=nm[2];document.getElementById("lC").firstChild.textContent=nm[3];f.c.type=(kind==="truck"||kind==="driver")?"date":"text";
+ document.getElementById("gfBox").hidden=!(kind==="cust"||kind==="dest");document.getElementById("eRes").textContent="";document.getElementById("gfMsg").textContent="";
+ if(it){if(kind==="truck"){f.a.value=it.plat||"";f.b.value=it.type||"";f.c.value=it.exp||""}else if(kind==="driver"){f.a.value=it.name||"";f.b.value=it.phone||"";f.c.value=it.exp||""}else{f.a.value=it.name;f.b.value=it.contact||"";f.c.value=it.addr||"";if(it.geo){f.g1.value=it.geo.lat;f.g2.value=it.geo.lng;f.g3.value=it.geo.rad}}document.getElementById("tRes").textContent="Ubah data"}
+ document.getElementById("dRes").showModal();
+ setTimeout(updateGfMap,80);
+}
+document.getElementById("fRes").addEventListener("submit",e=>{
+ const f=e.target,a=f.a.value.trim(),b=f.b.value.trim();
+ if(resKind==="truck"){
+   const plat=a.toUpperCase();
+   if(db.trucks.some(t=>t.plat===plat && (!resEdit || t.id!==resEdit.id))){e.preventDefault();document.getElementById("eRes").textContent="Plat "+plat+" sudah ada. Pakai plat lain atau ubah data yang lama.";return}
+   if(resEdit)Object.assign(resEdit,{plat:plat,type:b||"-",exp:f.c.value});else db.trucks.push({id:uid(),plat:plat,type:b||"-",exp:f.c.value});
+ }else if(resKind==="driver"){
+   if(resEdit)Object.assign(resEdit,{name:a,phone:b,exp:f.c.value});else db.drivers.push({id:uid(),name:a,phone:b,exp:f.c.value});
+ }else{const g=readGeo(f);if(g===false){e.preventDefault();return}const d={name:a,contact:b,addr:f.c.value.trim(),geo:g};if(resEdit)Object.assign(resEdit,d);else db[resKind+"s"].push({id:uid(),...d})}
+ save();render();toast(resEdit?"Data berhasil diubah":"Data berhasil ditambah");
+});
+
+function _dlBlob(name, blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+function _csvEsc(v){v=String(v??"");return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function _rowsToCsv(rows){return "\uFEFF"+rows.map(r=>r.map(_csvEsc).join(",")).join("\r\n")}
+function _parseCsvText(txt){
+  txt=txt.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  const lines=txt.split("\n").filter(l=>l.trim()!=="");
+  if(!lines.length)return [];
+  const first=lines[0];
+  const delim=(first.split(";").length>first.split(",").length)?";":",";
+  const rows=[];
+  for(const line of lines){
+    const out=[];let cur="",inq=false;
+    for(let i=0;i<line.length;i++){const ch=line[i];
+      if(ch==='"'){if(inq&&line[i+1]==='"'){cur+='"';i++}else inq=!inq}
+      else if(ch===delim&&!inq){out.push(cur);cur=""}
+      else cur+=ch}
+    out.push(cur);rows.push(out.map(s=>s.trim()));
+  }
+  return rows;
+}
+function _norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function _colIdx(header, keys){for(let i=0;i<header.length;i++){const n=_norm(header[i]);for(const k of keys){if(n.includes(_norm(k)))return i}}return -1}
+function _toISODate(s){
+  s=String(s||"").trim();if(!s)return "";
+  let m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+  if(m)return m[1]+"-"+m[2]+"-"+m[3]+(m[4]?"T"+m[4]+":"+m[5]:"");
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[ ](\d{1,2}):(\d{2}))?/);
+  if(m){const dd=m[1].padStart(2,"0"),mm=m[2].padStart(2,"0");return m[3]+"-"+mm+"-"+dd+(m[4]?"T"+String(m[4]).padStart(2,"0")+":"+m[5]:"")}
+  const d=new Date(s);if(!isNaN(d))return d.toISOString().slice(0,16);
+  return "";
+}
+function _xlsCell(v){return `<td>${esc(v)}</td>`}
+function _downloadXls(name, headers, rows){
+  // Ekspor Excel sebagai CSV (UTF-8 + BOM) — dibuka langsung di Excel, tanpa peringatan format XML/HTML yang membingungkan.
+  // Baris 1-3 = judul + keterangan STD/STA/ATD/ATA, baris 4 = header, baris 5+ = data.
+  const title = name.replace(/\.xls$/i,"").replace(/_/g," ");
+  const legend = ["Keterangan: STD = Jadwal Berangkat (Scheduled Departure) | STA = Jadwal Tiba (Scheduled Arrival) | ATD = Aktual Berangkat (Actual Departure) | ATA = Aktual Tiba di tujuan Bongkar (Actual Arrival)"];
+  const out = [["Fenjaya Logistik Indonesia — Karawang — "+title], legend, [], headers, ...rows];
+  const csvName = name.replace(/\.xls$/i,"") + ".csv";
+  _dlBlob(csvName, new Blob([_rowsToCsv(out)],{type:"text/csv;charset=utf-8"}));
+}
+function _colToIdx(col){let n=0;for(const ch of col)n=n*26+(ch.charCodeAt(0)-64);return n-1}
+async function _unzipXlsx(buf){
+  const view=new DataView(buf);
+  const findEOCD=()=>{for(let i=buf.byteLength-22;i>=0;i--){if(view.getUint32(i,true)===0x06054b50)return i}return -1};
+  const eocd=findEOCD();if(eocd<0)throw new Error("Bukan file .xlsx");
+  const cdCount=view.getUint16(eocd+10,true);let cdOff=view.getUint32(eocd+16,true);
+  const files=new Map();
+  for(let k=0;k<cdCount;k++){
+    if(view.getUint32(cdOff,true)!==0x02014b50)break;
+    const method=view.getUint16(cdOff+10,true), compSize=view.getUint32(cdOff+20,true), nameLen=view.getUint16(cdOff+28,true), extraLen=view.getUint16(cdOff+30,true), commentLen=view.getUint16(cdOff+32,true);
+    const localOff=view.getUint32(cdOff+42,true);
+    const name=new TextDecoder().decode(buf.slice(cdOff+46,cdOff+46+nameLen));
+    let lOff=localOff;
+    if(view.getUint32(lOff,true)!==0x04034b50)throw new Error("ZIP rusak");
+    const lNameLen=view.getUint16(lOff+26,true), lExtraLen=view.getUint16(lOff+28,true);
+    const dataStart=lOff+30+lNameLen+lExtraLen;
+    const comp=buf.slice(dataStart,dataStart+compSize);
+    let raw;
+    if(method===0)raw=comp;
+    else if(method===8){const ds=new DecompressionStream("deflate-raw");const s=new Blob([comp]).stream().pipeThrough(ds);raw=await new Response(s).arrayBuffer();}
+    else throw new Error("Metode kompresi tidak didukung");
+    files.set(name, new TextDecoder().decode(raw));
+    cdOff+=46+nameLen+extraLen+commentLen;
+  }
+  return files;
+}
+async function _parseXlsx(buf){
+  const files=await _unzipXlsx(buf);
+  const shared=[];
+  const ss=files.get("xl/sharedStrings.xml");
+  if(ss){const doc=new DOMParser().parseFromString(ss,"text/xml");doc.querySelectorAll("si").forEach(si=>{shared.push([...si.querySelectorAll("t")].map(x=>x.textContent).join(""))})}
+  const sheetName=[...files.keys()].find(k=>/^xl\/worksheets\/sheet1\.xml$/.test(k))||[...files.keys()].find(k=>k.startsWith("xl/worksheets/sheet"));
+  const xml=files.get(sheetName);if(!xml)throw new Error("Sheet tidak ditemukan");
+  const doc=new DOMParser().parseFromString(xml,"text/xml");
+  const rows=[];
+  doc.querySelectorAll("row").forEach(row=>{
+    const cells={};let max=-1;
+    row.querySelectorAll("c").forEach(c=>{
+      const ref=c.getAttribute("r")||"A1";const col=ref.replace(/[0-9]/g,"");const idx=_colToIdx(col);max=Math.max(max,idx);
+      const typ=c.getAttribute("t");let v="";
+      const vEl=c.querySelector("v");const isEl=c.querySelector("is");
+      if(typ==="s"&&vEl)v=shared[parseInt(vEl.textContent||"0",10)]||"";
+      else if(typ==="inlineStr"&&isEl)v=[...isEl.querySelectorAll("t")].map(x=>x.textContent).join("");
+      else if(vEl)v=vEl.textContent||"";
+      cells[idx]=v;
+    });
+    const arr=[];for(let i=0;i<=max;i++)arr.push(cells[i]||"");
+    if(arr.some(x=>String(x).trim()!==""))rows.push(arr);
+  });
+  return rows;
+}
+async function _readFileRows(file){
+  const name=file.name.toLowerCase();
+  if(name.endsWith(".xlsx")){
+    try{const buf=await file.arrayBuffer();return await _parseXlsx(buf)}
+    catch(e){throw new Error("Gagal baca .xlsx ("+e.message+"). Coba simpan ulang di Excel sebagai .csv lalu impor lagi.")}
+  }
+  const txt=await file.text();
+  if(txt.trim().startsWith("<html")||txt.includes("<table")){const doc=new DOMParser().parseFromString(txt,"text/html");const rows=[...doc.querySelectorAll("tr")].map(tr=>[...tr.querySelectorAll("th,td")].map(td=>td.textContent.trim()));return rows.filter(r=>r.some(x=>x!==""))}
+  return _parseCsvText(txt);
+}
+function _pickFile(accept, cb){const inp=document.createElement("input");inp.type="file";inp.accept=accept;inp.onchange=()=>{if(inp.files[0])cb(inp.files[0])};inp.click();}
+function _dlTemplatePesanan(){
+  const headers=["No. Pesanan (kosongkan = otomatis)","Pelanggan *","Muatan","Origin *","Tujuan Bongkar 1 *","Tujuan Bongkar 2 (opsional)","Kembali Ke (kosongkan = sama dengan Origin)","STD (YYYY-MM-DD HH:MM)","STA (YYYY-MM-DD HH:MM)","Kendaraan Diminta","Cost Type","Vendor"];
+  const rows=[headers,["","PT Contoh C","Snack 100 dus","Gudang Karawang","Cikarang","","","2026-12-05 08:00","2026-12-05 14:00","Wingbox","In House",""],["","PT Contoh D","Air mineral 50 dus","Gudang Karawang","Tangerang","Cikarang","","2026-12-06 07:00","2026-12-06 15:00","CDD","By Day",""]];
+  _dlBlob("Template_Impor_Pesanan.csv", new Blob([_rowsToCsv(rows)],{type:"text/csv;charset=utf-8"}));
+  toast("Template Pesanan diunduh — isi di Excel, simpan .csv / .xlsx lalu Impor.");
+}
+function _dlTemplateInfo(kind){
+  const isCust=kind==="cust";
+  const headers=isCust?["Nama Customer *","Kontak / Telepon","Alamat","Latitude","Longitude","Radius (m)"]:["Nama Tujuan Bongkar *","Kontak / Telepon","Alamat","Latitude","Longitude","Radius (m)"];
+  const rows=[headers,isCust?["PT Contoh C","0812-0000-0001","Jl. Contoh No. 1, Cikarang","-6.250000","107.150000","200"]:["Cikarang","0812-0000-0002","Kawasan Industri Cikarang","-6.250000","107.150000","200"],isCust?["PT Contoh D","0812-0000-0003","Jl. Contoh No. 2, Tangerang","-6.180000","106.630000","200"]:["Tangerang","0812-0000-0004","Kawasan Industri Tangerang","-6.180000","106.630000","200"]];
+  _dlBlob(isCust?"Template_Impor_Customer.csv":"Template_Impor_Tujuan_Bongkar.csv", new Blob([_rowsToCsv(rows)],{type:"text/csv;charset=utf-8"}));
+  toast("Template "+(isCust?"Customer":"Tujuan Bongkar")+" diunduh.");
+}
+function _exportOrdersXls(){
+  const L=ordList();
+  const headers=["Nomor Pesanan","Nama Trip (Origin > Tujuan 1 > Origin)","Pelanggan","Asal (Origin)","Bongkar (Tujuan)","Kembali Ke","Kendaraan Diminta","STD","STA","ATD","ATA","Status Perjalanan","Muatan","Cost Type","Vendor"];
+  const rows=L.map(o=>[o.no,tripName(o),o.cust,o.origin,o.dest,o.ret,o.veh||"",o.std||"",o.sta||"",getATD(o)||"",getATA(o)||"",oStatus(o),o.cargo||"",o.cost||"",o.vendor||""]);
+  if(!rows.length){toast("Tidak ada data untuk diekspor (filter kosong).");return}
+  _downloadXls("Ekspor_Perjalanan_Manajemen_Pesanan.xls", headers, rows);
+  toast(rows.length+" perjalanan diekspor ke Excel.");
+}
+function _exportInfoXls(kind){
+  const isCust=kind==="cust";const L=isCust?db.custs:db.dests;
+  const headers=isCust?["Nama Customer","Kontak / Telepon","Alamat","Latitude","Longitude","Radius (m)","Jumlah Pesanan"]:["Nama Tujuan Bongkar","Kontak / Telepon","Alamat","Latitude","Longitude","Radius (m)","Jumlah Pesanan"];
+  const rows=L.map(x=>[x.name,x.contact||"",x.addr||"",x.geo?x.geo.lat:"",x.geo?x.geo.lng:"",x.geo?x.geo.rad:"",db.orders.filter(o=>isCust?o.cust===x.name:(o.dest||"").split(" > ").includes(x.name)).length]);
+  if(!rows.length){toast("Belum ada data.");return}
+  _downloadXls(isCust?"Ekspor_Customer.xls":"Ekspor_Tujuan_Bongkar.xls", headers, rows);
+  toast(rows.length+" data diekspor ke Excel.");
+}
+async function _importOrdersFile(file){
+  try{
+    const rows=await _readFileRows(file);if(rows.length<2){toast("File kosong / hanya header.");return}
+    const h=rows[0];
+    const ci={no:_colIdx(h,["no pesanan","nomor pesanan","no"]),cust:_colIdx(h,["pelanggan","customer","nama customer"]),cargo:_colIdx(h,["muatan","cargo","barang"]),origin:_colIdx(h,["origin","asal","gudang","departure origin"]),dest1:_colIdx(h,["tujuan bongkar 1","tujuan 1","tujuan bongkar","destinasi","tujuan"]),dest2:_colIdx(h,["tujuan bongkar 2","tujuan 2"]),ret:_colIdx(h,["kembali ke","kembali","ret"]),std:_colIdx(h,["std","schedule departure","departure","berangkat"]),sta:_colIdx(h,["sta","schedule arrival","arrive","tiba"]),veh:_colIdx(h,["kendaraan","vehicle","jenis kendaraan"]),cost:_colIdx(h,["cost type","cost","biaya"]),vendor:_colIdx(h,["vendor","agency"])};
+    if(ci.cust<0||ci.dest1<0){toast("Header tidak dikenali. Unduh Template Pesanan dulu.");return}
+    let added=0, skipped=0;
+    const existing=new Set(db.orders.map(o=>o.no));
+    for(let i=1;i<rows.length;i++){
+      const r=rows[i];if(!r.some(x=>String(x||"").trim()!==""))continue;
+      const cust=(r[ci.cust]||"").trim(), dest1=(r[ci.dest1]||"").trim();
+      if(!cust||!dest1){skipped++;continue}
+      const origin=(ci.origin>=0?(r[ci.origin]||"").trim():"")||"Gudang Karawang";
+      const dest2=ci.dest2>=0?(r[ci.dest2]||"").trim():"";
+      const dest=[dest1,dest2].filter(Boolean).join(" > ");
+      const ret=(ci.ret>=0?(r[ci.ret]||"").trim():"")||origin;
+      const std=_toISODate(ci.std>=0?r[ci.std]:""), sta=_toISODate(ci.sta>=0?r[ci.sta]:"");
+      let no=(ci.no>=0?(r[ci.no]||"").trim():"");
+      if(!no||existing.has(no)){no="PS-"+String(db.orders.length+added+1).padStart(4,"0");let n=1;while(existing.has(no)){no="PS-"+String(db.orders.length+added+1+n).padStart(4,"0");n++}}
+      existing.add(no);
+      const destParts=dest.split(" > ").map(s=>s.trim()).filter(Boolean);
+      const route=[{station:origin,customer:"",arr:"",dep:std,depDeleted:false},...destParts.map(s=>({station:s,customer:"",arr:"",dep:"",depDeleted:false})),{station:ret,customer:"",arr:sta,dep:"",depDeleted:true}];
+      db.orders.unshift({id:uid(),no:no,cust:cust,cargo:ci.cargo>=0?(r[ci.cargo]||"").trim():"",origin:origin,dest:dest,ret:ret,route:route,vehicles:[],veh:ci.veh>=0?(r[ci.veh]||"").trim():"",std:std,sta:sta,cost:ci.cost>=0?(r[ci.cost]||"").trim():""||"In House",vendor:ci.vendor>=0?(r[ci.vendor]||"").trim():"",trip:"By Land",cot:false,status:"baru"});
+      added++;
+    }
+    save();render();
+    toast(added+" pesanan ditambahkan dari Excel"+(skipped?" • "+skipped+" baris dilewati (Pelanggan / Tujuan kosong)":""));
+  }catch(e){toast("Gagal impor: "+e.message)}
+}
+async function _importInfoFile(file, kind){
+  try{
+    const rows=await _readFileRows(file);if(rows.length<2){toast("File kosong / hanya header.");return}
+    const h=rows[0];
+    const ci={name:_colIdx(h,["nama","customer","tujuan","nama customer","nama tujuan"]),contact:_colIdx(h,["kontak","telepon","phone","telp"]),addr:_colIdx(h,["alamat","address"]),lat:_colIdx(h,["latitude","lat"]),lng:_colIdx(h,["longitude","lng","lon"]),rad:_colIdx(h,["radius","rad"])};
+    if(ci.name<0){toast("Header tidak dikenali. Unduh Template dulu.");return}
+    const isCust=kind==="cust";const list=isCust?db.custs:db.dests;
+    const existing=new Set(list.map(x=>x.name.toLowerCase()));
+    let added=0, skipped=0;
+    for(let i=1;i<rows.length;i++){
+      const r=rows[i];if(!r.some(x=>String(x||"").trim()!==""))continue;
+      const name=(r[ci.name]||"").trim();if(!name){skipped++;continue}
+      if(existing.has(name.toLowerCase())){skipped++;continue}
+      existing.add(name.toLowerCase());
+      const lat=parseFloat(ci.lat>=0?r[ci.lat]:""), lng=parseFloat(ci.lng>=0?r[ci.lng]:""), rad=parseInt(ci.rad>=0?r[ci.rad]:"",10);
+      const geo=(!isNaN(lat)&&!isNaN(lng))?{lat:lat,lng:lng,rad:isNaN(rad)?200:rad}:null;
+      list.push({id:uid(),name:name,contact:ci.contact>=0?(r[ci.contact]||"").trim():"",addr:ci.addr>=0?(r[ci.addr]||"").trim():"",geo:geo});
+      added++;
+    }
+    save();render();
+    toast(added+" "+(isCust?"customer":"tujuan bongkar")+" ditambahkan"+(skipped?" • "+skipped+" dilewati (kosong / duplikat)":""));
+  }catch(e){toast("Gagal impor: "+e.message)}
+}
+document.getElementById("fTruck").addEventListener("submit",e=>{
+  const f=e.target, plat=f.plat.value.trim().toUpperCase();
+  if(!plat){e.preventDefault();return}
+  if(db.trucks.some(tr=>tr.plat===plat && (!truckEdit || tr.id!==truckEdit.id))){e.preventDefault();document.getElementById("eTruck").textContent="Plat "+plat+" sudah ada.";return}
+  const d={plat:plat, type:f.type.value.trim()||"-", brand:f.brand.value.trim()||"-", bbm:f.bbm.value.trim()||"-", stnk:f.stnk.value||"", kir:f.kir.value||"", exp:f.stnk.value||"", photo:truckPhotoData||""};
+  if(truckEdit)Object.assign(truckEdit,d); else db.trucks.push({id:uid(),...d});
+  save();render();toast(truckEdit?"Armada berhasil diubah":"Armada berhasil ditambah");
+});
+document.getElementById("fDriver").addEventListener("submit",e=>{
+  const f=e.target, name=f.name.value.trim();
+  if(!name){e.preventDefault();return}
+  const d={name:name, phone:f.phone.value.trim(), simno:f.simno.value.trim(), exp:f.exp.value||"", addr:f.addr.value.trim(), photo:driverPhotoData||""};
+  if(driverEdit)Object.assign(driverEdit,d); else db.drivers.push({id:uid(),...d});
+  save();render();toast(driverEdit?"Pengemudi berhasil diubah":"Pengemudi berhasil ditambah");
+});
+document.getElementById("truckPhotoInput")?.addEventListener("change",e=>{
+  const file=e.target.files[0]; if(!file)return;
+  compressPhoto(file,(url)=>{truckPhotoData=url; const pv=document.getElementById("truckPhotoPreview"); pv.src=url; pv.style.display="block";});
+});
+document.getElementById("driverPhotoInput")?.addEventListener("change",e=>{
+  const file=e.target.files[0]; if(!file)return;
+  compressPhoto(file,(url)=>{driverPhotoData=url; const pv=document.getElementById("driverPhotoPreview"); pv.src=url; pv.style.display="block";});
+});
+document.getElementById("truckPhotoClear")?.addEventListener("click",()=>{truckPhotoData=""; const pv=document.getElementById("truckPhotoPreview"); pv.style.display="none"; pv.src=""; document.getElementById("truckPhotoInput").value="";});
+document.getElementById("driverPhotoClear")?.addEventListener("click",()=>{driverPhotoData=""; const pv=document.getElementById("driverPhotoPreview"); pv.style.display="none"; pv.src=""; document.getElementById("driverPhotoInput").value="";});
+document.addEventListener("click",e=>{
+  const img=e.target.closest(".foto-thumb"); if(!img)return;
+  document.getElementById("tPhoto").textContent="Foto — "+(img.dataset.photoname||"");
+  document.getElementById("photoBig").src=img.dataset.photo||img.src;
+  document.getElementById("dPhoto").showModal();
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="fleetQ"){window._fleetQ=e.target.value; const p=e.target.selectionStart; render(); const n=document.getElementById("fleetQ"); if(n){n.focus(); n.setSelectionRange(p,p)}}
+  if(e.target.id==="driverQ"){window._driverQ=e.target.value; const p=e.target.selectionStart; render(); const n=document.getElementById("driverQ"); if(n){n.focus(); n.setSelectionRange(p,p)}}
+});
+document.getElementById("fRes")?.addEventListener("input",e=>{if(["g1","g2","g3","a","c"].includes(e.target.name))debounceGfMap()});
+document.getElementById("gfRefresh")?.addEventListener("click",()=>{updateGfMap();toast("Peta diperbarui")});
+
+render();
+</script>
+</body>
+</html>
